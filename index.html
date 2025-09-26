@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA Security+ (SY0-701) Practice Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.8); }
+        }
+        
+        .test-selector {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .test-options {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .test-option {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .test-option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .test-option:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .test-option:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        .test-option.full-test {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            animation: rainbow-border 3s linear infinite;
+        }
+        
+        @keyframes rainbow-border {
+            0% { box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5); }
+            25% { box-shadow: 0 10px 30px rgba(255, 165, 0, 0.5); }
+            50% { box-shadow: 0 10px 30px rgba(50, 205, 50, 0.5); }
+            75% { box-shadow: 0 10px 30px rgba(30, 144, 255, 0.5); }
+            100% { box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5); }
+        }
+        
+        .option-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .option-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .test-interface {
+            display: none;
+        }
+        
+        .test-interface.active {
+            display: block;
+        }
+        
+        .progress-container {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(17, 153, 142, 0.5);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timer-container {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timer-container.warning {
+            background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+            animation: timerPulse 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes timerPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+        
+        .timer-display {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .timer-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .question-container {
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: questionPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes questionPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .domain-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            color: #2d3436;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 234, 167, 0.4);
+            animation: tagBounce 3s ease-in-out infinite;
+        }
+        
+        @keyframes tagBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .options {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .option:hover {
+            border-color: #ffeaa7;
+            background: rgba(255, 234, 167, 0.2);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 234, 167, 0.3);
+        }
+        
+        .option:hover::before {
+            left: 100%;
+        }
+        
+        .option.selected {
+            border-color: #74b9ff;
+            background: rgba(116, 185, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .option.correct {
+            border-color: #00b894;
+            background: rgba(0, 184, 148, 0.3);
+            animation: correctPulse 1s ease-in-out;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(0, 184, 148, 0.7); }
+            100% { transform: scale(1); }
+        }
+        
+        .option.incorrect {
+            border-color: #e17055;
+            background: rgba(225, 112, 85, 0.3);
+            animation: incorrectShake 0.5s ease-in-out;
+        }
+        
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .explanation {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            display: none;
+            color: #2d3436;
+            box-shadow: 0 10px 30px rgba(255, 234, 167, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .explanation::before {
+            content: '🔒';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: explanationSlide 0.5s ease-out;
+        }
+        
+        @keyframes explanationSlide {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px 40px;
+            gap: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(253, 121, 168, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(253, 121, 168, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(162, 155, 254, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(162, 155, 254, 0.6);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .final-score {
+            text-align: center;
+            padding: 40px;
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .final-score.show {
+            display: block;
+            animation: scoreReveal 1s ease-out;
+        }
+        
+        @keyframes scoreReveal {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0 auto 30px;
+            box-shadow: 0 20px 50px rgba(253, 121, 168, 0.5);
+            animation: scoreFloat 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.3), transparent);
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes scoreFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .celebration-text {
+            font-size: 2rem;
+            margin: 20px 0;
+            animation: celebrationBounce 2s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes celebrationBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Security+ GRIND 🔒</h1>
+            <p>Secure the bag and your future! 💪</p>
+        </div>
+        
+        <div class="test-selector" id="testSelector">
+            <div class="test-options">
+                <div class="test-option full-test" onclick="startTest('full')">
+                    <div class="option-title">🎯 FULL SECURITY GRIND</div>
+                    <div class="option-description">All domains! Time to prove yourself! 🚀</div>
+                </div>
+                
+                <div class="test-option" onclick="startTest('General Security Concepts')">
+                    <div class="option-title">🛡️ General Security Concepts</div>
+                    <div class="option-description">CIA Triad hits different ⚡</div>
+                </div>
+                
+                <div class="test-option" onclick="startTest('Threats, Vulnerabilities, and Mitigations')">
+                    <div class="option-title">⚠️ Threats & Vulnerabilities</div>
+                    <div class="option-description">Know your enemies! 👾</div>
+                </div>
+                
+                <div class="test-option" onclick="startTest('Security Architecture')">
+                    <div class="option-title">🏗️ Security Architecture</div>
+                    <div class="option-description">Build it secure from the ground up! 🔧</div>
+                </div>
+                
+                <div class="test-option" onclick="startTest('Security Operations')">
+                    <div class="option-title">⚙️ Security Operations</div>
+                    <div class="option-description">Monitor, detect, respond! 👀</div>
+                </div>
+                
+                <div class="test-option" onclick="startTest('Security Program Management and Oversight')">
+                    <div class="option-title">📊 Security Management</div>
+                    <div class="option-description">Lead the security game! 🎖️</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-interface" id="testInterface">
+            <div class="timer-container" id="timerContainer">
+                <div class="timer-display" id="timerDisplay">90:00</div>
+                <div class="timer-label">Time Remaining</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="stats">
+                    <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                    <span>Score: <span id="score">0</span>/<span id="attempted">0</span> ⚡</span>
+                </div>
+            </div>
+            
+            <div class="question-container" id="questionContainer">
+                <div class="domain-tag" id="domainTag">General Security Concepts</div>
+                <div class="question" id="questionText">Sample question will appear here</div>
+                <div class="options" id="optionsContainer">
+                    <!-- Options will be populated here -->
+                </div>
+                <div class="explanation" id="explanation">
+                    <h4>🔒 Security Insight!</h4>
+                    <p id="explanationText">Explanation will appear here</p>
+                </div>
+            </div>
+            
+            <div class="final-score" id="finalScore">
+                <div class="score-circle" id="scoreCircle">0%</div>
+                <div class="celebration-text" id="celebrationText">You secured the knowledge!</div>
+                <div id="scoreMessage">Your results will appear here</div>
+                <div id="timeUsed" style="margin-top: 20px; font-size: 1.2rem;">Time Used: 00:00</div>
+                <button class="btn btn-primary" onclick="backToMenu()" style="margin-top: 20px;">🔄 Run it back!</button>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="backToMenu()">← Main Menu</button>
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>⬅️ Back</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next ➡️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive question bank - 300+ questions total
+        const questions = [
+            // GENERAL SECURITY CONCEPTS (60 questions, IDs 0-59)
+            {
+                id: 0,
+                domain: "General Security Concepts",
+                question: "Which principle of the CIA Triad ensures that data is accessible when needed by authorized users?",
+                options: ["Confidentiality", "Integrity", "Availability", "Authentication"]
+            },
+            {
+                id: 1,
+                domain: "General Security Concepts",
+                question: "What does the principle of least privilege mean?",
+                options: ["Users should have maximum access for convenience", "Users should only have the minimum access necessary to perform their job", "All users should have equal access", "Administrators should restrict all access"]
+            },
+            {
+                id: 2,
+                domain: "General Security Concepts",
+                question: "Which type of authentication factor is a fingerprint scan?",
+                options: ["Something you know", "Something you have", "Something you are", "Somewhere you are"]
+            },
+            {
+                id: 3,
+                domain: "General Security Concepts",
+                question: "What is the main purpose of data classification?",
+                options: ["To increase storage costs", "To determine appropriate protection levels", "To slow down access times", "To complicate data retrieval"]
+            },
+            {
+                id: 4,
+                domain: "General Security Concepts",
+                question: "Which security concept requires that critical actions be performed by more than one person?",
+                options: ["Least privilege", "Separation of duties", "Defense in depth", "Need to know"]
+            },
+            {
+                id: 5,
+                domain: "General Security Concepts",
+                question: "What does non-repudiation prevent?",
+                options: ["Data corruption", "Unauthorized access", "Denial of actions performed", "System crashes"]
+            },
+            {
+                id: 6,
+                domain: "General Security Concepts",
+                question: "Which access control model uses security labels and clearance levels?",
+                options: ["Discretionary Access Control (DAC)", "Mandatory Access Control (MAC)", "Role-Based Access Control (RBAC)", "Attribute-Based Access Control (ABAC)"]
+            },
+            {
+                id: 7,
+                domain: "General Security Concepts",
+                question: "What is the difference between identification and authentication?",
+                options: ["There is no difference", "Identification verifies identity, authentication claims identity", "Identification claims identity, authentication verifies identity", "Both terms mean the same thing"]
+            },
+            {
+                id: 8,
+                domain: "General Security Concepts",
+                question: "Which principle requires multiple layers of security controls?",
+                options: ["Least privilege", "Defense in depth", "Separation of duties", "Due diligence"]
+            },
+            {
+                id: 9,
+                domain: "General Security Concepts",
+                question: "What type of control is a firewall?",
+                options: ["Administrative", "Physical", "Technical", "Procedural"]
+            },
+            {
+                id: 10,
+                domain: "General Security Concepts",
+                question: "Which risk response strategy involves purchasing insurance?",
+                options: ["Risk acceptance", "Risk avoidance", "Risk mitigation", "Risk transference"]
+            },
+            {
+                id: 11,
+                domain: "General Security Concepts",
+                question: "What is the main goal of a security awareness program?",
+                options: ["To teach programming skills", "To educate users about security threats and best practices", "To replace technical controls", "To eliminate all security risks"]
+            },
+            {
+                id: 12,
+                domain: "General Security Concepts",
+                question: "Which concept ensures that security controls are implemented correctly and remain effective?",
+                options: ["Due care", "Due diligence", "Risk assessment", "Threat modeling"]
+            },
+            {
+                id: 13,
+                domain: "General Security Concepts",
+                question: "What does data integrity ensure?",
+                options: ["Data is kept secret", "Data is always available", "Data remains accurate and unaltered", "Data can be accessed quickly"]
+            },
+            {
+                id: 14,
+                domain: "General Security Concepts",
+                question: "Which authentication method combines two or more factors?",
+                options: ["Single sign-on", "Multi-factor authentication", "Password authentication", "Token authentication"]
+            },
+            {
+                id: 15,
+                domain: "General Security Concepts",
+                question: "What is the purpose of an acceptable use policy?",
+                options: ["To define technical specifications", "To outline appropriate behavior and usage of IT resources", "To list employee salaries", "To describe network topology"]
+            },
+            {
+                id: 16,
+                domain: "General Security Concepts",
+                question: "Which principle states that individuals should only access information required for their job?",
+                options: ["Separation of duties", "Least privilege", "Need to know", "Defense in depth"]
+            },
+            {
+                id: 17,
+                domain: "General Security Concepts",
+                question: "What type of security control is employee security training?",
+                options: ["Technical", "Physical", "Administrative", "Logical"]
+            },
+            {
+                id: 18,
+                domain: "General Security Concepts",
+                question: "Which attack vector involves manipulating people to divulge confidential information?",
+                options: ["Technical attack", "Physical attack", "Social engineering", "Network attack"]
+            },
+            {
+                id: 19,
+                domain: "General Security Concepts",
+                question: "What is the primary purpose of encryption?",
+                options: ["To compress data", "To ensure data confidentiality", "To speed up data transmission", "To organize data"]
+            },
+            {
+                id: 20,
+                domain: "General Security Concepts",
+                question: "Which risk assessment approach uses numerical values?",
+                options: ["Qualitative", "Quantitative", "Semi-quantitative", "Subjective"]
+            },
+            {
+                id: 21,
+                domain: "General Security Concepts",
+                question: "What does confidentiality in the CIA Triad protect against?",
+                options: ["System failures", "Data corruption", "Unauthorized disclosure", "Denial of service"]
+            },
+            {
+                id: 22,
+                domain: "General Security Concepts",
+                question: "Which security framework provides a structure for managing cybersecurity risk?",
+                options: ["TCP/IP model", "OSI model", "NIST Cybersecurity Framework", "ISO 9000"]
+            },
+            {
+                id: 23,
+                domain: "General Security Concepts",
+                question: "What is the main characteristic of a zero-trust security model?",
+                options: ["Trust all internal users", "Never trust, always verify", "Trust but verify", "Trust only administrators"]
+            },
+            {
+                id: 24,
+                domain: "General Security Concepts",
+                question: "Which type of backup includes all data and systems?",
+                options: ["Incremental backup", "Differential backup", "Full backup", "Synthetic backup"]
+            },
+            {
+                id: 25,
+                domain: "General Security Concepts",
+                question: "What is the purpose of a privacy impact assessment?",
+                options: ["To test system performance", "To evaluate privacy risks and compliance", "To measure network speed", "To assess technical vulnerabilities"]
+            },
+            {
+                id: 26,
+                domain: "General Security Concepts",
+                question: "Which concept describes the time needed to recover from a disaster?",
+                options: ["Recovery Point Objective (RPO)", "Recovery Time Objective (RTO)", "Mean Time to Recovery (MTTR)", "Service Level Agreement (SLA)"]
+            },
+            {
+                id: 27,
+                domain: "General Security Concepts",
+                question: "What type of agreement defines expected service levels?",
+                options: ["Non-disclosure agreement", "Service level agreement", "Business associate agreement", "Interconnection agreement"]
+            },
+            {
+                id: 28,
+                domain: "General Security Concepts",
+                question: "Which security control category includes locks and barriers?",
+                options: ["Administrative", "Technical", "Physical", "Logical"]
+            },
+            {
+                id: 29,
+                domain: "General Security Concepts",
+                question: "What is the main purpose of a business impact analysis?",
+                options: ["To identify security vulnerabilities", "To assess the impact of business disruptions", "To test employee knowledge", "To evaluate network performance"]
+            },
+            {
+                id: 30,
+                domain: "General Security Concepts",
+                question: "Which principle requires that no single person can complete a critical process?",
+                options: ["Least privilege", "Defense in depth", "Separation of duties", "Need to know"]
+            },
+            {
+                id: 31,
+                domain: "General Security Concepts",
+                question: "What type of testing involves examining systems without prior knowledge?",
+                options: ["White box testing", "Gray box testing", "Black box testing", "Clear box testing"]
+            },
+            {
+                id: 32,
+                domain: "General Security Concepts",
+                question: "Which concept describes the maximum tolerable data loss?",
+                options: ["Recovery Time Objective (RTO)", "Recovery Point Objective (RPO)", "Mean Time Between Failures (MTBF)", "Service Level Agreement (SLA)"]
+            },
+            {
+                id: 33,
+                domain: "General Security Concepts",
+                question: "What is the primary goal of incident response?",
+                options: ["To prevent all incidents", "To minimize damage and restore normal operations", "To prosecute attackers", "To replace all systems"]
+            },
+            {
+                id: 34,
+                domain: "General Security Concepts",
+                question: "Which type of control operates after an incident occurs?",
+                options: ["Preventive", "Detective", "Corrective", "Deterrent"]
+            },
+            {
+                id: 35,
+                domain: "General Security Concepts",
+                question: "What does accountability ensure in security?",
+                options: ["Systems are always available", "Actions can be traced to individuals", "Data remains confidential", "Networks are secure"]
+            },
+            {
+                id: 36,
+                domain: "General Security Concepts",
+                question: "Which security model focuses on data flow between security domains?",
+                options: ["Bell-LaPadula", "Biba", "Clark-Wilson", "Brewer-Nash"]
+            },
+            {
+                id: 37,
+                domain: "General Security Concepts",
+                question: "What is the main purpose of a risk register?",
+                options: ["To store passwords", "To document identified risks and their treatment", "To list network devices", "To track software licenses"]
+            },
+            {
+                id: 38,
+                domain: "General Security Concepts",
+                question: "Which concept ensures that security measures are proportional to the risk?",
+                options: ["Defense in depth", "Reasonable security", "Maximum security", "Minimal security"]
+            },
+            {
+                id: 39,
+                domain: "General Security Concepts",
+                question: "What type of control is designed to discourage potential attackers?",
+                options: ["Preventive", "Detective", "Deterrent", "Corrective"]
+            },
+            {
+                id: 40,
+                domain: "General Security Concepts",
+                question: "Which principle states that security should be easy to use?",
+                options: ["Security through obscurity", "Usability", "Complexity", "Redundancy"]
+            },
+            {
+                id: 41,
+                domain: "General Security Concepts",
+                question: "What is the primary purpose of asset classification?",
+                options: ["To increase costs", "To determine appropriate protection levels", "To slow down operations", "To complicate access"]
+            },
+            {
+                id: 42,
+                domain: "General Security Concepts",
+                question: "Which type of disaster recovery site is ready for immediate use?",
+                options: ["Cold site", "Warm site", "Hot site", "Mobile site"]
+            },
+            {
+                id: 43,
+                domain: "General Security Concepts",
+                question: "What does the Biba integrity model prevent?",
+                options: ["Unauthorized disclosure", "Unauthorized modification", "System failures", "Network attacks"]
+            },
+            {
+                id: 44,
+                domain: "General Security Concepts",
+                question: "Which concept requires organizations to exercise reasonable care in protecting assets?",
+                options: ["Due diligence", "Due care", "Due process", "Due consideration"]
+            },
+            {
+                id: 45,
+                domain: "General Security Concepts",
+                question: "What is the main characteristic of role-based access control (RBAC)?",
+                options: ["Access based on security labels", "Access based on job functions", "Access based on ownership", "Access based on location"]
+            },
+            {
+                id: 46,
+                domain: "General Security Concepts",
+                question: "Which type of analysis examines potential failure points?",
+                options: ["Gap analysis", "Risk analysis", "Failure mode analysis", "Cost-benefit analysis"]
+            },
+            {
+                id: 47,
+                domain: "General Security Concepts",
+                question: "What is the purpose of a security baseline?",
+                options: ["To measure performance", "To establish minimum security standards", "To track costs", "To monitor usage"]
+            },
+            {
+                id: 48,
+                domain: "General Security Concepts",
+                question: "Which principle states that security should not rely on secrecy of design?",
+                options: ["Security through obscurity", "Open design", "Closed design", "Hidden design"]
+            },
+            {
+                id: 49,
+                domain: "General Security Concepts",
+                question: "What type of backup only includes changes since the last full backup?",
+                options: ["Incremental backup", "Differential backup", "Full backup", "Mirror backup"]
+            },
+            {
+                id: 50,
+                domain: "General Security Concepts",
+                question: "Which security model is primarily concerned with commercial environments?",
+                options: ["Bell-LaPadula", "Biba", "Clark-Wilson", "Brewer-Nash"]
+            },
+            {
+                id: 51,
+                domain: "General Security Concepts",
+                question: "What is the main purpose of configuration management?",
+                options: ["To increase complexity", "To maintain consistent system configurations", "To reduce performance", "To eliminate documentation"]
+            },
+            {
+                id: 52,
+                domain: "General Security Concepts",
+                question: "Which concept describes the tendency to collect excessive data?",
+                options: ["Data minimization", "Data maximization", "Data hoarding", "Data collection"]
+            },
+            {
+                id: 53,
+                domain: "General Security Concepts",
+                question: "What type of agreement protects confidential information shared between parties?",
+                options: ["Service level agreement", "Non-disclosure agreement", "Interconnection agreement", "Master service agreement"]
+            },
+            {
+                id: 54,
+                domain: "General Security Concepts",
+                question: "Which principle requires that individuals be held responsible for their actions?",
+                options: ["Authentication", "Authorization", "Accountability", "Availability"]
+            },
+            {
+                id: 55,
+                domain: "General Security Concepts",
+                question: "What is the primary goal of change management?",
+                options: ["To prevent all changes", "To control and document changes", "To speed up changes", "To eliminate approval processes"]
+            },
+            {
+                id: 56,
+                domain: "General Security Concepts",
+                question: "Which type of control identifies security events as they occur?",
+                options: ["Preventive", "Detective", "Corrective", "Deterrent"]
+            },
+            {
+                id: 57,
+                domain: "General Security Concepts",
+                question: "What does privacy by design emphasize?",
+                options: ["Adding privacy features later", "Building privacy into systems from the start", "Ignoring privacy concerns", "Minimizing privacy protections"]
+            },
+            {
+                id: 58,
+                domain: "General Security Concepts",
+                question: "Which concept describes learning from security incidents?",
+                options: ["Incident prevention", "Lessons learned", "Incident containment", "Root cause analysis"]
+            },
+            {
+                id: 59,
+                domain: "General Security Concepts",
+                question: "What is the main purpose of threat modeling?",
+                options: ["To eliminate all threats", "To systematically identify and analyze potential threats", "To increase system complexity", "To reduce system functionality"]
+            },
+
+            // THREATS, VULNERABILITIES, AND MITIGATIONS (60 questions, IDs 60-119)
+            {
+                id: 60,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of malware is designed to replicate itself and spread to other systems?",
+                options: ["Trojan", "Virus", "Rootkit", "Adware"]
+            },
+            {
+                id: 61,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves overwhelming a system with traffic to make it unavailable?",
+                options: ["SQL injection", "Cross-site scripting", "Denial of Service (DoS)", "Man-in-the-middle"]
+            },
+            {
+                id: 62,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary characteristic of a zero-day vulnerability?",
+                options: ["It has been patched", "It is publicly known", "It is unknown to vendors and has no available patch", "It only affects old systems"]
+            },
+            {
+                id: 63,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which social engineering attack involves creating a fabricated scenario to obtain information?",
+                options: ["Phishing", "Pretexting", "Baiting", "Tailgating"]
+            },
+            {
+                id: 64,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack injects malicious code into web applications through input fields?",
+                options: ["SQL injection", "Buffer overflow", "Cross-site scripting (XSS)", "Directory traversal"]
+            },
+            {
+                id: 65,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which malware type is designed to provide unauthorized access while hiding its presence?",
+                options: ["Virus", "Worm", "Rootkit", "Adware"]
+            },
+            {
+                id: 66,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main goal of a SQL injection attack?",
+                options: ["To crash the web server", "To steal or manipulate database information", "To deface the website", "To install malware"]
+            },
+            {
+                id: 67,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack involves intercepting and potentially altering communications between two parties?",
+                options: ["Replay attack", "Man-in-the-middle attack", "Denial of service", "Social engineering"]
+            },
+            {
+                id: 68,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of malware encrypts files and demands payment for decryption?",
+                options: ["Spyware", "Adware", "Ransomware", "Rootkit"]
+            },
+            {
+                id: 69,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which vulnerability scanning approach provides the most comprehensive results?",
+                options: ["Unauthenticated scanning", "Authenticated scanning", "Port scanning", "Banner grabbing"]
+            },
+            {
+                id: 70,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary purpose of penetration testing?",
+                options: ["To fix all vulnerabilities", "To simulate real-world attacks and test defenses", "To install security software", "To train employees"]
+            },
+            {
+                id: 71,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which social engineering technique involves following authorized personnel through secure doors?",
+                options: ["Pretexting", "Phishing", "Tailgating", "Baiting"]
+            },
+            {
+                id: 72,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack exploits the trust relationship between websites and browsers?",
+                options: ["SQL injection", "Cross-site request forgery (CSRF)", "Buffer overflow", "Directory traversal"]
+            },
+            {
+                id: 73,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which malware characteristic allows it to change its code to avoid detection?",
+                options: ["Persistence", "Polymorphism", "Propagation", "Payload"]
+            },
+            {
+                id: 74,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main difference between a threat and a vulnerability?",
+                options: ["There is no difference", "Threats are internal, vulnerabilities are external", "Threats are potential dangers, vulnerabilities are weaknesses", "Threats are fixed, vulnerabilities change"]
+            },
+            {
+                id: 75,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves sending fraudulent emails to obtain sensitive information?",
+                options: ["Vishing", "Smishing", "Phishing", "Pharming"]
+            },
+            {
+                id: 76,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of vulnerability allows attackers to execute commands on a system?",
+                options: ["Information disclosure", "Remote code execution", "Privilege escalation", "Denial of service"]
+            },
+            {
+                id: 77,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which technique involves analyzing malware in a controlled environment?",
+                options: ["Static analysis", "Dynamic analysis", "Behavioral analysis", "Sandbox analysis"]
+            },
+            {
+                id: 78,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary goal of threat intelligence?",
+                options: ["To eliminate all threats", "To provide actionable information about current and emerging threats", "To replace security controls", "To reduce costs"]
+            },
+            {
+                id: 79,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack vector specifically targets mobile devices through SMS messages?",
+                options: ["Phishing", "Vishing", "Smishing", "Pharming"]
+            },
+            {
+                id: 80,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of malware appears to be legitimate software but contains malicious code?",
+                options: ["Virus", "Worm", "Trojan", "Rootkit"]
+            },
+            {
+                id: 81,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which vulnerability assessment technique examines code without executing it?",
+                options: ["Dynamic analysis", "Static analysis", "Runtime analysis", "Behavioral analysis"]
+            },
+            {
+                id: 82,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main characteristic of an Advanced Persistent Threat (APT)?",
+                options: ["Quick, noisy attacks", "Long-term, stealthy presence in target networks", "Automated attacks", "Simple attack methods"]
+            },
+            {
+                id: 83,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves manipulating URL parameters to access unauthorized files?",
+                options: ["SQL injection", "Cross-site scripting", "Directory traversal", "Buffer overflow"]
+            },
+            {
+                id: 84,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack uses multiple compromised systems to launch coordinated attacks?",
+                options: ["Distributed Denial of Service (DDoS)", "Man-in-the-middle", "SQL injection", "Cross-site scripting"]
+            },
+            {
+                id: 85,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which social engineering attack leaves infected storage devices for victims to find?",
+                options: ["Phishing", "Pretexting", "Baiting", "Tailgating"]
+            },
+            {
+                id: 86,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary purpose of input validation?",
+                options: ["To improve performance", "To prevent malicious input from compromising applications", "To enhance user experience", "To reduce storage requirements"]
+            },
+            {
+                id: 87,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves overwhelming memory buffers with excess data?",
+                options: ["SQL injection", "Cross-site scripting", "Buffer overflow", "Directory traversal"]
+            },
+            {
+                id: 88,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of malware specifically targets financial transactions?",
+                options: ["Banking Trojan", "Adware", "Spyware", "Ransomware"]
+            },
+            {
+                id: 89,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which technique helps prevent SQL injection attacks?",
+                options: ["Input validation", "Parameterized queries", "Stored procedures", "All of the above"]
+            },
+            {
+                id: 90,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main goal of a watering hole attack?",
+                options: ["To flood networks with traffic", "To compromise users who visit specific websites", "To steal physical documents", "To disrupt power systems"]
+            },
+            {
+                id: 91,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which vulnerability scoring system provides standardized vulnerability ratings?",
+                options: ["OWASP Top 10", "NIST Framework", "Common Vulnerability Scoring System (CVSS)", "MITRE ATT&CK"]
+            },
+            {
+                id: 92,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack involves voice communications to trick victims?",
+                options: ["Phishing", "Vishing", "Smishing", "Pharming"]
+            },
+            {
+                id: 93,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which malware evasion technique involves hiding in legitimate processes?",
+                options: ["Encryption", "Process injection", "Packing", "Obfuscation"]
+            },
+            {
+                id: 94,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary characteristic of fileless malware?",
+                options: ["It creates many files", "It operates in memory without writing files to disk", "It only affects file systems", "It deletes all files"]
+            },
+            {
+                id: 95,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method redirects users to malicious websites through DNS poisoning?",
+                options: ["Phishing", "Pharming", "Vishing", "Smishing"]
+            },
+            {
+                id: 96,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of vulnerability allows an attacker to gain higher-level access?",
+                options: ["Information disclosure", "Privilege escalation", "Remote code execution", "Denial of service"]
+            },
+            {
+                id: 97,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which security control helps prevent cross-site scripting attacks?",
+                options: ["Input validation", "Output encoding", "Content Security Policy", "All of the above"]
+            },
+            {
+                id: 98,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main purpose of threat hunting?",
+                options: ["To wait for alerts", "To proactively search for threats in the environment", "To install security tools", "To train users"]
+            },
+            {
+                id: 99,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which type of attack specifically targets Internet of Things (IoT) devices?",
+                options: ["IoT botnet attacks", "SQL injection", "Cross-site scripting", "Buffer overflow"]
+            },
+            {
+                id: 100,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary goal of vulnerability management?",
+                options: ["To find all vulnerabilities", "To systematically identify, assess, and remediate vulnerabilities", "To eliminate all software", "To replace all systems"]
+            },
+            {
+                id: 101,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves exploiting race conditions in software?",
+                options: ["Time of check/time of use (TOCTOU)", "Buffer overflow", "SQL injection", "Cross-site scripting"]
+            },
+            {
+                id: 102,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of malware is designed to steal sensitive information?",
+                options: ["Adware", "Spyware", "Ransomware", "Rootkit"]
+            },
+            {
+                id: 103,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which technique involves creating false network services to detect attackers?",
+                options: ["Honeypots", "Firewalls", "Intrusion detection", "Access controls"]
+            },
+            {
+                id: 104,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main characteristic of a supply chain attack?",
+                options: ["Direct attack on the main target", "Attack through trusted third-party vendors or suppliers", "Attack on physical infrastructure", "Attack on human resources"]
+            },
+            {
+                id: 105,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which vulnerability type allows attackers to access sensitive information?",
+                options: ["Information disclosure", "Privilege escalation", "Remote code execution", "Denial of service"]
+            },
+            {
+                id: 106,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack involves manipulating human psychology rather than technical systems?",
+                options: ["Technical attack", "Physical attack", "Social engineering", "Network attack"]
+            },
+            {
+                id: 107,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which security measure helps prevent buffer overflow attacks?",
+                options: ["Address Space Layout Randomization (ASLR)", "Data Execution Prevention (DEP)", "Stack canaries", "All of the above"]
+            },
+            {
+                id: 108,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary purpose of malware analysis?",
+                options: ["To create more malware", "To understand malware behavior and develop countermeasures", "To spread malware", "To ignore malware"]
+            },
+            {
+                id: 109,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which attack method involves exploiting weaknesses in wireless networks?",
+                options: ["Evil twin", "Rogue access point", "WEP cracking", "All of the above"]
+            },
+            {
+                id: 110,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of vulnerability scanner provides better accuracy for web applications?",
+                options: ["Network scanner", "Dynamic Application Security Testing (DAST)", "Port scanner", "Infrastructure scanner"]
+            },
+            {
+                id: 111,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which technique helps protect against cross-site request forgery (CSRF) attacks?",
+                options: ["CSRF tokens", "Same-origin policy", "Referrer validation", "All of the above"]
+            },
+            {
+                id: 112,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main goal of reconnaissance in the attack lifecycle?",
+                options: ["To cause immediate damage", "To gather information about the target", "To install malware", "To steal data"]
+            },
+            {
+                id: 113,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which type of malware specifically targets mobile devices?",
+                options: ["Mobile malware", "Desktop viruses", "Server rootkits", "Network worms"]
+            },
+            {
+                id: 114,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the primary characteristic of a logic bomb?",
+                options: ["Spreads immediately", "Activates based on specific conditions or triggers", "Always visible to users", "Cannot be prevented"]
+            },
+            {
+                id: 115,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which security testing method involves simulating attacks without prior system knowledge?",
+                options: ["White box testing", "Gray box testing", "Black box testing", "Clear box testing"]
+            },
+            {
+                id: 116,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What type of attack involves manipulating the timing of operations?",
+                options: ["Timing attack", "Buffer overflow", "SQL injection", "Cross-site scripting"]
+            },
+            {
+                id: 117,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which mitigation strategy involves creating multiple copies of critical data?",
+                options: ["Encryption", "Access controls", "Data backup", "Network segmentation"]
+            },
+            {
+                id: 118,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "What is the main purpose of attack surface reduction?",
+                options: ["To increase system complexity", "To minimize potential entry points for attackers", "To add more features", "To improve performance"]
+            },
+            {
+                id: 119,
+                domain: "Threats, Vulnerabilities, and Mitigations",
+                question: "Which type of social engineering attack targets high-value individuals?",
+                options: ["Phishing", "Spear phishing", "Whaling", "Vishing"]
+            },
+
+            // SECURITY ARCHITECTURE (60 questions, IDs 120-179)
+            {
+                id: 120,
+                domain: "Security Architecture",
+                question: "Which network segmentation approach creates separate broadcast domains?",
+                options: ["Subnetting", "VLANs", "VPNs", "Firewalls"]
+            },
+            {
+                id: 121,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of a DMZ (Demilitarized Zone)?",
+                options: ["To store sensitive data", "To isolate public-facing services from internal networks", "To provide wireless access", "To backup systems"]
+            },
+            {
+                id: 122,
+                domain: "Security Architecture",
+                question: "Which security model is based on the principle of 'never trust, always verify'?",
+                options: ["Perimeter security", "Zero trust", "Defense in depth", "Castle and moat"]
+            },
+            {
+                id: 123,
+                domain: "Security Architecture",
+                question: "What type of firewall operates at the application layer?",
+                options: ["Packet filtering firewall", "Stateful firewall", "Application firewall (proxy)", "Circuit-level gateway"]
+            },
+            {
+                id: 124,
+                domain: "Security Architecture",
+                question: "Which VPN protocol provides the highest level of security?",
+                options: ["PPTP", "L2TP/IPSec", "IKEv2", "WireGuard"]
+            },
+            {
+                id: 125,
+                domain: "Security Architecture",
+                question: "What is the main advantage of using a jump server (bastion host)?",
+                options: ["Increased performance", "Centralized access control and monitoring", "Reduced costs", "Simplified configuration"]
+            },
+            {
+                id: 126,
+                domain: "Security Architecture",
+                question: "Which cloud service model gives customers the most control over security?",
+                options: ["Software as a Service (SaaS)", "Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)", "Function as a Service (FaaS)"]
+            },
+            {
+                id: 127,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of network access control (NAC)?",
+                options: ["To increase network speed", "To control which devices can access the network", "To encrypt network traffic", "To monitor network performance"]
+            },
+            {
+                id: 128,
+                domain: "Security Architecture",
+                question: "Which wireless security protocol provides the strongest encryption?",
+                options: ["WEP", "WPA", "WPA2", "WPA3"]
+            },
+            {
+                id: 129,
+                domain: "Security Architecture",
+                question: "What type of load balancer operates at Layer 7 of the OSI model?",
+                options: ["Network load balancer", "Application load balancer", "Transport load balancer", "Physical load balancer"]
+            },
+            {
+                id: 130,
+                domain: "Security Architecture",
+                question: "Which security architecture principle involves implementing multiple security layers?",
+                options: ["Least privilege", "Defense in depth", "Separation of duties", "Fail secure"]
+            },
+            {
+                id: 131,
+                domain: "Security Architecture",
+                question: "What is the main purpose of microsegmentation?",
+                options: ["To increase network complexity", "To create fine-grained security zones within networks", "To reduce network performance", "To eliminate firewalls"]
+            },
+            {
+                id: 132,
+                domain: "Security Architecture",
+                question: "Which type of proxy server can inspect and modify HTTPS traffic?",
+                options: ["Forward proxy", "Reverse proxy", "SSL/TLS intercepting proxy", "Transparent proxy"]
+            },
+            {
+                id: 133,
+                domain: "Security Architecture",
+                question: "What is the primary benefit of using containers for application security?",
+                options: ["Faster execution", "Isolation and immutability", "Lower costs", "Easier deployment"]
+            },
+            {
+                id: 134,
+                domain: "Security Architecture",
+                question: "Which identity and access management component handles authentication?",
+                options: ["Authorization server", "Identity provider", "Access control list", "Permission matrix"]
+            },
+            {
+                id: 135,
+                domain: "Security Architecture",
+                question: "What type of encryption should be used for data in transit?",
+                options: ["Symmetric encryption only", "Asymmetric encryption only", "Transport Layer Security (TLS)", "File-level encryption"]
+            },
+            {
+                id: 136,
+                domain: "Security Architecture",
+                question: "Which network security device can prevent both inbound and outbound threats?",
+                options: ["Router", "Switch", "Next-generation firewall (NGFW)", "Hub"]
+            },
+            {
+                id: 137,
+                domain: "Security Architecture",
+                question: "What is the main advantage of using Infrastructure as Code (IaC)?",
+                options: ["Lower costs", "Consistent and repeatable deployments", "Faster networks", "Better graphics"]
+            },
+            {
+                id: 138,
+                domain: "Security Architecture",
+                question: "Which cloud security model describes shared responsibilities between provider and customer?",
+                options: ["Shared responsibility model", "Zero trust model", "Defense in depth", "Perimeter security"]
+            },
+            {
+                id: 139,
+                domain: "Security Architecture",
+                question: "What type of secure communication channel is established by a VPN?",
+                options: ["Broadcast channel", "Multicast channel", "Encrypted tunnel", "Clear text channel"]
+            },
+            {
+                id: 140,
+                domain: "Security Architecture",
+                question: "Which security control helps prevent unauthorized physical access to network infrastructure?",
+                options: ["Firewalls", "Physical locks and access controls", "Antivirus software", "Intrusion detection systems"]
+            },
+            {
+                id: 141,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of network segregation?",
+                options: ["To increase bandwidth", "To separate different types of traffic and limit access", "To reduce hardware costs", "To improve network speed"]
+            },
+            {
+                id: 142,
+                domain: "Security Architecture",
+                question: "Which type of certificate is used to secure multiple subdomains?",
+                options: ["Single domain certificate", "Wildcard certificate", "Extended validation certificate", "Self-signed certificate"]
+            },
+            {
+                id: 143,
+                domain: "Security Architecture",
+                question: "What is the main security benefit of using a web application firewall (WAF)?",
+                options: ["Network performance improvement", "Protection against web-based attacks", "Data compression", "Load balancing"]
+            },
+            {
+                id: 144,
+                domain: "Security Architecture",
+                question: "Which architecture pattern isolates different components using APIs?",
+                options: ["Monolithic architecture", "Microservices architecture", "Layered architecture", "Event-driven architecture"]
+            },
+            {
+                id: 145,
+                domain: "Security Architecture",
+                question: "What type of security zone typically contains database servers?",
+                options: ["DMZ", "Internal network", "Management network", "Guest network"]
+            },
+            {
+                id: 146,
+                domain: "Security Architecture",
+                question: "Which protocol provides secure shell access for remote administration?",
+                options: ["Telnet", "SSH", "RDP", "HTTP"]
+            },
+            {
+                id: 147,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of email security gateways?",
+                options: ["To speed up email delivery", "To filter malicious emails and attachments", "To compress email messages", "To provide email storage"]
+            },
+            {
+                id: 148,
+                domain: "Security Architecture",
+                question: "Which type of key management system is most suitable for large enterprises?",
+                options: ["Manual key management", "Hardware Security Module (HSM)", "Local key storage", "Plaintext key files"]
+            },
+            {
+                id: 149,
+                domain: "Security Architecture",
+                question: "What is the main advantage of using a reverse proxy?",
+                options: ["Client anonymity", "Server protection and load balancing", "Faster internet browsing", "Reduced bandwidth usage"]
+            },
+            {
+                id: 150,
+                domain: "Security Architecture",
+                question: "Which security architecture approach treats all network traffic as potentially malicious?",
+                options: ["Perimeter security", "Zero trust", "Defense in depth", "Network segmentation"]
+            },
+            {
+                id: 151,
+                domain: "Security Architecture",
+                question: "What type of security control is disk encryption?",
+                options: ["Administrative", "Physical", "Technical", "Procedural"]
+            },
+            {
+                id: 152,
+                domain: "Security Architecture",
+                question: "Which cloud deployment model provides the highest level of control?",
+                options: ["Public cloud", "Private cloud", "Hybrid cloud", "Community cloud"]
+            },
+            {
+                id: 153,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of a security orchestration platform?",
+                options: ["To replace security analysts", "To automate and coordinate security processes", "To eliminate all threats", "To reduce security budgets"]
+            },
+            {
+                id: 154,
+                domain: "Security Architecture",
+                question: "Which type of network device can perform deep packet inspection?",
+                options: ["Hub", "Switch", "Next-generation firewall", "Router"]
+            },
+            {
+                id: 155,
+                domain: "Security Architecture",
+                question: "What is the main benefit of using single sign-on (SSO)?",
+                options: ["Reduced password complexity", "Improved user experience and centralized access control", "Faster network speeds", "Lower hardware costs"]
+            },
+            {
+                id: 156,
+                domain: "Security Architecture",
+                question: "Which security mechanism prevents replay attacks in authentication systems?",
+                options: ["Password complexity", "Account lockout", "Timestamps and nonces", "Password history"]
+            },
+            {
+                id: 157,
+                domain: "Security Architecture",
+                question: "What type of encryption is most efficient for securing large amounts of data?",
+                options: ["Asymmetric encryption", "Symmetric encryption", "Hash functions", "Digital signatures"]
+            },
+            {
+                id: 158,
+                domain: "Security Architecture",
+                question: "Which network security technology can prevent lateral movement within networks?",
+                options: ["Firewalls", "Microsegmentation", "VPNs", "Load balancers"]
+            },
+            {
+                id: 159,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of a certificate authority (CA)?",
+                options: ["To encrypt data", "To issue and manage digital certificates", "To store passwords", "To monitor networks"]
+            },
+            {
+                id: 160,
+                domain: "Security Architecture",
+                question: "Which type of backup strategy provides the fastest recovery time?",
+                options: ["Tape backup", "Cloud backup", "Disk-to-disk backup", "Optical backup"]
+            },
+            {
+                id: 161,
+                domain: "Security Architecture",
+                question: "What is the main advantage of using a content delivery network (CDN) for security?",
+                options: ["Lower costs", "DDoS protection and improved availability", "Faster development", "Reduced complexity"]
+            },
+            {
+                id: 162,
+                domain: "Security Architecture",
+                question: "Which security control helps ensure data integrity during transmission?",
+                options: ["Encryption", "Digital signatures", "Access controls", "Firewalls"]
+            },
+            {
+                id: 163,
+                domain: "Security Architecture",
+                question: "What type of security architecture review should be performed regularly?",
+                options: ["Initial design review", "Periodic architecture assessment", "Final implementation review", "Ad-hoc review"]
+            },
+            {
+                id: 164,
+                domain: "Security Architecture",
+                question: "Which cloud security service provides continuous monitoring of cloud resources?",
+                options: ["Cloud Access Security Broker (CASB)", "Cloud Security Posture Management (CSPM)", "Cloud Workload Protection Platform (CWPP)", "All of the above"]
+            },
+            {
+                id: 165,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of network time protocol (NTP) in security architecture?",
+                options: ["To increase network speed", "To synchronize system clocks for accurate logging", "To encrypt network traffic", "To balance network loads"]
+            },
+            {
+                id: 166,
+                domain: "Security Architecture",
+                question: "Which type of testing validates security architecture implementation?",
+                options: ["Unit testing", "Performance testing", "Security architecture validation testing", "Load testing"]
+            },
+            {
+                id: 167,
+                domain: "Security Architecture",
+                question: "What is the main security benefit of implementing software-defined perimeters (SDP)?",
+                options: ["Faster network speeds", "Dynamic and granular access control", "Lower costs", "Simplified management"]
+            },
+            {
+                id: 168,
+                domain: "Security Architecture",
+                question: "Which type of cloud security control is the customer always responsible for?",
+                options: ["Physical security", "Hypervisor security", "Data classification and protection", "Network infrastructure security"]
+            },
+            {
+                id: 169,
+                domain: "Security Architecture",
+                question: "What is the primary purpose of security information and event management (SIEM)?",
+                options: ["To replace firewalls", "To centralize security monitoring and analysis", "To encrypt data", "To provide user training"]
+            },
+            {
+                id: 170,
+                domain: "Security Architecture",
+                question: "Which secure coding practice helps prevent injection attacks?",
+                options: ["Input validation", "Output encoding", "Parameterized queries", "All of the above"]
+            },
+            {
+                id: 171,
+                domain: "Security Architecture",
+                question: "What is the main purpose of API security gateways?",
+                options: ["To increase API performance", "To secure and monitor API communications", "To reduce API complexity", "To eliminate API documentation"]
+            },
+            {
+                id: 172,
+                domain: "Security Architecture",
+                question: "Which network architecture approach provides the best security for IoT devices?",
+                options: ["Flat network", "Network segmentation", "Open network", "Shared network"]
+            },
+            {
+                id: 173,
+                domain: "Security Architecture",
+                question: "What is the primary benefit of implementing secure boot?",
+                options: ["Faster boot times", "Ensuring only trusted software loads during boot", "Reduced power consumption", "Better performance"]
+            },
+            {
+                id: 174,
+                domain: "Security Architecture",
+                question: "Which encryption method is best for protecting data at rest?",
+                options: ["Transport encryption", "Full disk encryption", "Network encryption", "Email encryption"]
+            },
+            {
+                id: 175,
+                domain: "Security Architecture",
+                question: "What is the main purpose of privileged access management (PAM)?",
+                options: ["To eliminate all privileges", "To control and monitor privileged account access", "To increase user privileges", "To automate all access"]
+            },
+            {
+                id: 176,
+                domain: "Security Architecture",
+                question: "Which security architecture pattern is most suitable for microservices?",
+                options: ["Monolithic security", "Service mesh with security policies", "Single firewall", "No security controls"]
+            },
+            {
+                id: 177,
+                domain: "Security Architecture",
+                question: "What is the primary advantage of using secure enclaves?",
+                options: ["Better performance", "Hardware-level isolation and protection", "Lower costs", "Easier management"]
+            },
+            {
+                id: 178,
+                domain: "Security Architecture",
+                question: "Which approach is most effective for securing container deployments?",
+                options: ["Image scanning and runtime protection", "No security needed", "Only network security", "Physical security only"]
+            },
+            {
+                id: 179,
+                domain: "Security Architecture",
+                question: "What is the main benefit of implementing zero trust network access (ZTNA)?",
+                options: ["Faster networks", "Granular access control based on identity and context", "Lower costs", "Simplified configuration"]
+            },
+
+            // SECURITY OPERATIONS (60 questions, IDs 180-239)
+            {
+                id: 180,
+                domain: "Security Operations",
+                question: "What is the primary goal of incident response?",
+                options: ["To prevent all incidents", "To minimize impact and restore normal operations", "To prosecute attackers", "To replace all affected systems"]
+            },
+            {
+                id: 181,
+                domain: "Security Operations",
+                question: "Which phase of incident response involves determining what happened?",
+                options: ["Preparation", "Identification", "Containment", "Analysis"]
+            },
+            {
+                id: 182,
+                domain: "Security Operations",
+                question: "What type of monitoring focuses on user and entity behavior patterns?",
+                options: ["Signature-based monitoring", "Anomaly-based monitoring", "User and Entity Behavior Analytics (UEBA)", "Rule-based monitoring"]
+            },
+            {
+                id: 183,
+                domain: "Security Operations",
+                question: "Which log analysis technique helps identify patterns across multiple events?",
+                options: ["Log parsing", "Log correlation", "Log rotation", "Log compression"]
+            },
+            {
+                id: 184,
+                domain: "Security Operations",
+                question: "What is the main purpose of a security operations center (SOC)?",
+                options: ["Software development", "Centralized security monitoring and incident response", "Network administration", "User training"]
+            },
+            {
+                id: 185,
+                domain: "Security Operations",
+                question: "Which metric measures the average time to detect a security incident?",
+                options: ["Mean Time to Recovery (MTTR)", "Mean Time to Detection (MTTD)", "Recovery Point Objective (RPO)", "Recovery Time Objective (RTO)"]
+            },
+            {
+                id: 186,
+                domain: "Security Operations",
+                question: "What type of threat intelligence provides specific indicators of compromise?",
+                options: ["Strategic intelligence", "Tactical intelligence", "Operational intelligence", "Technical intelligence"]
+            },
+            {
+                id: 187,
+                domain: "Security Operations",
+                question: "Which containment strategy immediately isolates affected systems?",
+                options: ["Monitoring", "Sandboxing", "Network segmentation", "Complete isolation"]
+            },
+            {
+                id: 188,
+                domain: "Security Operations",
+                question: "What is the primary purpose of digital forensics?",
+                options: ["To prevent future attacks", "To collect and analyze evidence from digital devices", "To train security personnel", "To develop security policies"]
+            },
+            {
+                id: 189,
+                domain: "Security Operations",
+                question: "Which type of backup provides the fastest recovery but requires the most storage space?",
+                options: ["Full backup", "Incremental backup", "Differential backup", "Synthetic backup"]
+            },
+            {
+                id: 190,
+                domain: "Security Operations",
+                question: "What does the principle of volatility order refer to in digital forensics?",
+                options: ["Data encryption strength", "Evidence collection priority based on data persistence", "System performance impact", "Legal admissibility"]
+            },
+            {
+                id: 191,
+                domain: "Security Operations",
+                question: "Which security control automates responses to security events?",
+                options: ["Security Orchestration, Automation and Response (SOAR)", "Security Information and Event Management (SIEM)", "Intrusion Detection System (IDS)", "Vulnerability scanner"]
+            },
+            {
+                id: 192,
+                domain: "Security Operations",
+                question: "What is the main benefit of threat hunting?",
+                options: ["Eliminating all threats", "Proactively discovering hidden threats", "Replacing security tools", "Reducing costs"]
+            },
+            {
+                id: 193,
+                domain: "Security Operations",
+                question: "Which phase of the incident response process involves preventing similar incidents?",
+                options: ["Preparation", "Identification", "Recovery", "Lessons learned"]
+            },
+            {
+                id: 194,
+                domain: "Security Operations",
+                question: "What type of analysis examines malware without executing it?",
+                options: ["Dynamic analysis", "Static analysis", "Behavioral analysis", "Runtime analysis"]
+            },
+            {
+                id: 195,
+                domain: "Security Operations",
+                question: "Which tool is commonly used for network traffic analysis?",
+                options: ["Wireshark", "Nmap", "Metasploit", "John the Ripper"]
+            },
+            {
+                id: 196,
+                domain: "Security Operations",
+                question: "What is the primary purpose of log retention policies?",
+                options: ["To save storage space", "To ensure logs are available for analysis and compliance", "To improve system performance", "To reduce costs"]
+            },
+            {
+                id: 197,
+                domain: "Security Operations",
+                question: "Which type of incident response team includes external experts?",
+                options: ["Internal team", "External team", "Hybrid team", "Virtual team"]
+            },
+            {
+                id: 198,
+                domain: "Security Operations",
+                question: "What does chain of custody ensure in digital forensics?",
+                options: ["Data encryption", "Evidence integrity and admissibility", "System performance", "Cost effectiveness"]
+            },
+            {
+                id: 199,
+                domain: "Security Operations",
+                question: "Which security metric measures how quickly systems are restored after an incident?",
+                options: ["Mean Time to Detection (MTTD)", "Mean Time to Recovery (MTTR)", "Recovery Point Objective (RPO)", "Service Level Agreement (SLA)"]
+            },
+            {
+                id: 200,
+                domain: "Security Operations",
+                question: "What type of threat intelligence focuses on adversary capabilities and intentions?",
+                options: ["Technical intelligence", "Tactical intelligence", "Operational intelligence", "Strategic intelligence"]
+            },
+            {
+                id: 201,
+                domain: "Security Operations",
+                question: "Which containment approach allows continued monitoring of attacker activity?",
+                options: ["Complete isolation", "Partial isolation", "Network monitoring", "Honeypot deployment"]
+            },
+            {
+                id: 202,
+                domain: "Security Operations",
+                question: "What is the main purpose of security awareness training?",
+                options: ["To replace technical controls", "To educate users about security threats and best practices", "To reduce security budgets", "To eliminate all risks"]
+            },
+            {
+                id: 203,
+                domain: "Security Operations",
+                question: "Which type of backup only includes changes since the last backup of any type?",
+                options: ["Full backup", "Differential backup", "Incremental backup", "Mirror backup"]
+            },
+            {
+                id: 204,
+                domain: "Security Operations",
+                question: "What does data sanitization ensure?",
+                options: ["Data compression", "Data cannot be recovered from storage media", "Data encryption", "Data backup"]
+            },
+            {
+                id: 205,
+                domain: "Security Operations",
+                question: "Which detection method uses machine learning to identify anomalies?",
+                options: ["Signature-based detection", "Heuristic detection", "Behavioral detection", "Rule-based detection"]
+            },
+            {
+                id: 206,
+                domain: "Security Operations",
+                question: "What is the primary goal of eradication in incident response?",
+                options: ["To identify the incident", "To remove threats and vulnerabilities", "To monitor systems", "To document findings"]
+            },
+            {
+                id: 207,
+                domain: "Security Operations",
+                question: "Which type of exercise tests incident response procedures through discussion?",
+                options: ["Full-scale exercise", "Functional exercise", "Tabletop exercise", "Technical exercise"]
+            },
+            {
+                id: 208,
+                domain: "Security Operations",
+                question: "What does playbook automation provide in security operations?",
+                options: ["Manual processes", "Standardized and automated response procedures", "Cost reduction", "Simplified management"]
+            },
+            {
+                id: 209,
+                domain: "Security Operations",
+                question: "Which forensic technique creates bit-by-bit copies of storage media?",
+                options: ["Logical imaging", "Physical imaging", "File copying", "Data cloning"]
+            },
+            {
+                id: 210,
+                domain: "Security Operations",
+                question: "What is the main purpose of security metrics and key performance indicators (KPIs)?",
+                options: ["To increase complexity", "To measure security program effectiveness", "To replace security controls", "To reduce costs"]
+            },
+            {
+                id: 211,
+                domain: "Security Operations",
+                question: "Which type of threat intelligence provides information about specific campaigns?",
+                options: ["Strategic intelligence", "Tactical intelligence", "Operational intelligence", "Technical intelligence"]
+            },
+            {
+                id: 212,
+                domain: "Security Operations",
+                question: "What does the recovery phase of incident response focus on?",
+                options: ["Identifying threats", "Containing damage", "Restoring normal operations", "Documenting lessons learned"]
+            },
+            {
+                id: 213,
+                domain: "Security Operations",
+                question: "Which analysis technique examines running malware in a controlled environment?",
+                options: ["Static analysis", "Dynamic analysis", "Code analysis", "Signature analysis"]
+            },
+            {
+                id: 214,
+                domain: "Security Operations",
+                question: "What is the primary benefit of security automation?",
+                options: ["Eliminating security staff", "Improving response times and consistency", "Reducing security budgets", "Replacing all security tools"]
+            },
+            {
+                id: 215,
+                domain: "Security Operations",
+                question: "Which type of log provides information about user authentication events?",
+                options: ["System logs", "Application logs", "Security logs", "Network logs"]
+            },
+            {
+                id: 216,
+                domain: "Security Operations",
+                question: "What does business continuity planning focus on?",
+                options: ["Technical recovery", "Maintaining essential business operations during disruptions", "Cost reduction", "Staff training"]
+            },
+            {
+                id: 217,
+                domain: "Security Operations",
+                question: "Which incident classification level requires immediate attention?",
+                options: ["Low", "Medium", "High", "Critical"]
+            },
+            {
+                id: 218,
+                domain: "Security Operations",
+                question: "What is the main purpose of vulnerability management?",
+                options: ["To find all vulnerabilities", "To systematically identify and remediate vulnerabilities", "To replace security tools", "To eliminate all software"]
+            },
+            {
+                id: 219,
+                domain: "Security Operations",
+                question: "Which backup strategy combines full and incremental backups?",
+                options: ["Full backup only", "Incremental backup only", "Grandfather-father-son (GFS)", "Differential backup only"]
+            },
+            {
+                id: 220,
+                domain: "Security Operations",
+                question: "What does attribution in threat intelligence refer to?",
+                options: ["Attack impact", "Identifying who is behind an attack", "Attack timeline", "Remediation steps"]
+            },
+            {
+                id: 221,
+                domain: "Security Operations",
+                question: "Which type of security testing simulates internal threats?",
+                options: ["External penetration testing", "Internal penetration testing", "Vulnerability scanning", "Compliance testing"]
+            },
+            {
+                id: 222,
+                domain: "Security Operations",
+                question: "What is the primary goal of threat intelligence sharing?",
+                options: ["To increase costs", "To improve collective defense against threats", "To replace security tools", "To eliminate competition"]
+            },
+            {
+                id: 223,
+                domain: "Security Operations",
+                question: "Which disaster recovery site type has the longest recovery time?",
+                options: ["Hot site", "Warm site", "Cold site", "Mobile site"]
+            },
+            {
+                id: 224,
+                domain: "Security Operations",
+                question: "What does security orchestration enable?",
+                options: ["Manual processes", "Coordinated responses across multiple security tools", "Cost reduction", "Simplified management"]
+            },
+            {
+                id: 225,
+                domain: "Security Operations",
+                question: "Which type of analysis helps understand attack progression?",
+                options: ["Static analysis", "Timeline analysis", "Signature analysis", "Performance analysis"]
+            },
+            {
+                id: 226,
+                domain: "Security Operations",
+                question: "What is the main benefit of security information sharing organizations?",
+                options: ["Cost reduction", "Access to timely threat intelligence", "Regulatory compliance", "Staff training"]
+            },
+            {
+                id: 227,
+                domain: "Security Operations",
+                question: "Which containment strategy physically disconnects systems from networks?",
+                options: ["Logical isolation", "Network segmentation", "Air gapping", "VLAN separation"]
+            },
+            {
+                id: 228,
+                domain: "Security Operations",
+                question: "What does patch management prioritization typically consider?",
+                options: ["Vendor recommendations only", "Criticality, exploitability, and business impact", "Installation difficulty", "Patch size"]
+            },
+            {
+                id: 229,
+                domain: "Security Operations",
+                question: "Which type of incident response communication is sent to external stakeholders?",
+                options: ["Internal status updates", "Technical analysis reports", "Public notifications", "Debug logs"]
+            },
+            {
+                id: 230,
+                domain: "Security Operations",
+                question: "What is the primary purpose of security baselines?",
+                options: ["Performance optimization", "Establishing minimum security standards", "Cost reduction", "Complexity reduction"]
+            },
+            {
+                id: 231,
+                domain: "Security Operations",
+                question: "Which log analysis tool uses statistical methods to identify anomalies?",
+                options: ["Grep", "Security Information and Event Management (SIEM)", "Text editor", "Spreadsheet"]
+            },
+            {
+                id: 232,
+                domain: "Security Operations",
+                question: "What does the identification phase of incident response determine?",
+                options: ["Response procedures", "Whether an incident has occurred", "Recovery time", "Legal requirements"]
+            },
+            {
+                id: 233,
+                domain: "Security Operations",
+                question: "Which type of threat intelligence is most actionable for security operations?",
+                options: ["Strategic intelligence", "Tactical intelligence", "Operational intelligence", "Technical intelligence"]
+            },
+            {
+                id: 234,
+                domain: "Security Operations",
+                question: "What is the main goal of lessons learned in incident response?",
+                options: ["Blame assignment", "Process improvement and prevention", "Cost calculation", "Legal documentation"]
+            },
+            {
+                id: 235,
+                domain: "Security Operations",
+                question: "Which security operations process focuses on maintaining system integrity?",
+                options: ["Incident response", "Configuration management", "Threat hunting", "Risk assessment"]
+            },
+            {
+                id: 236,
+                domain: "Security Operations",
+                question: "What does security event correlation help identify?",
+                options: ["Individual events only", "Patterns and relationships between events", "System performance", "Network topology"]
+            },
+            {
+                id: 237,
+                domain: "Security Operations",
+                question: "Which type of disaster recovery test involves actual system failover?",
+                options: ["Checklist test", "Tabletop exercise", "Simulation test", "Full interruption test"]
+            },
+            {
+                id: 238,
+                domain: "Security Operations",
+                question: "What is the primary benefit of automated incident response?",
+                options: ["Cost reduction", "Faster response times and consistency", "Eliminating human involvement", "Simplifying procedures"]
+            },
+            {
+                id: 239,
+                domain: "Security Operations",
+                question: "Which forensic principle ensures evidence remains unchanged?",
+                options: ["Chain of custody", "Evidence preservation", "Legal admissibility", "Data integrity"]
+            },
+
+            // SECURITY PROGRAM MANAGEMENT AND OVERSIGHT (60 questions, IDs 240-299)
+            {
+                id: 240,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary purpose of a security governance framework?",
+                options: ["To reduce costs", "To provide structure for managing security risks and compliance", "To eliminate all threats", "To replace technical controls"]
+            },
+            {
+                id: 241,
+                domain: "Security Program Management and Oversight",
+                question: "Which document typically defines an organization's high-level security objectives?",
+                options: ["Security procedures", "Security policy", "Security standards", "Security guidelines"]
+            },
+            {
+                id: 242,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main goal of risk management?",
+                options: ["To eliminate all risks", "To identify, assess, and mitigate risks to acceptable levels", "To transfer all risks", "To ignore low-level risks"]
+            },
+            {
+                id: 243,
+                domain: "Security Program Management and Oversight",
+                question: "Which compliance framework is specifically designed for payment card security?",
+                options: ["HIPAA", "SOX", "PCI DSS", "GDPR"]
+            },
+            {
+                id: 244,
+                domain: "Security Program Management and Oversight",
+                question: "What does due diligence require in security management?",
+                options: ["Minimal effort", "Reasonable care and ongoing effort", "Perfect security", "Unlimited spending"]
+            },
+            {
+                id: 245,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of risk assessment uses numerical values and calculations?",
+                options: ["Qualitative", "Quantitative", "Semi-quantitative", "Subjective"]
+            },
+            {
+                id: 246,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary purpose of security awareness training?",
+                options: ["To replace security controls", "To educate employees about security threats and responsibilities", "To eliminate human error", "To reduce training costs"]
+            },
+            {
+                id: 247,
+                domain: "Security Program Management and Oversight",
+                question: "Which document provides detailed instructions for implementing security policies?",
+                options: ["Security policy", "Security procedures", "Security standards", "Security guidelines"]
+            },
+            {
+                id: 248,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main benefit of conducting regular security audits?",
+                options: ["Cost reduction", "Identifying compliance gaps and security weaknesses", "Eliminating all risks", "Reducing staff requirements"]
+            },
+            {
+                id: 249,
+                domain: "Security Program Management and Oversight",
+                question: "Which risk response strategy involves purchasing insurance?",
+                options: ["Risk acceptance", "Risk avoidance", "Risk mitigation", "Risk transfer"]
+            },
+            {
+                id: 250,
+                domain: "Security Program Management and Oversight",
+                question: "What does the NIST Cybersecurity Framework primarily provide?",
+                options: ["Technical specifications", "A structure for managing cybersecurity risk", "Software tools", "Hardware requirements"]
+            },
+            {
+                id: 251,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of security control is implemented through policies and procedures?",
+                options: ["Technical controls", "Physical controls", "Administrative controls", "Logical controls"]
+            },
+            {
+                id: 252,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary purpose of a business impact analysis (BIA)?",
+                options: ["To calculate IT costs", "To assess the impact of business disruptions", "To evaluate employee performance", "To measure network performance"]
+            },
+            {
+                id: 253,
+                domain: "Security Program Management and Oversight",
+                question: "Which privacy regulation applies to organizations handling EU citizen data?",
+                options: ["CCPA", "HIPAA", "GDPR", "SOX"]
+            },
+            {
+                id: 254,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program maturity typically measure?",
+                options: ["Age of security tools", "Effectiveness and sophistication of security practices", "Number of security staff", "Security budget size"]
+            },
+            {
+                id: 255,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of audit is performed by external, independent auditors?",
+                options: ["Internal audit", "Self-assessment", "Third-party audit", "Management review"]
+            },
+            {
+                id: 256,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main purpose of vendor risk management?",
+                options: ["To eliminate all vendors", "To assess and mitigate risks from third-party relationships", "To reduce vendor costs", "To standardize all vendors"]
+            },
+            {
+                id: 257,
+                domain: "Security Program Management and Oversight",
+                question: "Which document establishes minimum security requirements?",
+                options: ["Security policies", "Security procedures", "Security standards", "Security guidelines"]
+            },
+            {
+                id: 258,
+                domain: "Security Program Management and Oversight",
+                question: "What does return on security investment (ROSI) help measure?",
+                options: ["Security tool performance", "Cost-effectiveness of security investments", "Number of threats blocked", "Compliance status"]
+            },
+            {
+                id: 259,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of risk requires immediate attention and action?",
+                options: ["Low risk", "Medium risk", "High risk", "Acceptable risk"]
+            },
+            {
+                id: 260,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary goal of security metrics and KPIs?",
+                options: ["To increase complexity", "To measure security program effectiveness and performance", "To replace security controls", "To reduce costs"]
+            },
+            {
+                id: 261,
+                domain: "Security Program Management and Oversight",
+                question: "Which compliance framework focuses on financial reporting controls?",
+                options: ["PCI DSS", "HIPAA", "SOX", "GDPR"]
+            },
+            {
+                id: 262,
+                domain: "Security Program Management and Oversight",
+                question: "What does privacy by design emphasize?",
+                options: ["Adding privacy features after development", "Building privacy protections into systems from the beginning", "Ignoring privacy requirements", "Minimal privacy protections"]
+            },
+            {
+                id: 263,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of training focuses on specific job roles and responsibilities?",
+                options: ["General awareness training", "Role-based training", "Executive briefings", "New employee orientation"]
+            },
+            {
+                id: 264,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main purpose of a security steering committee?",
+                options: ["Technical implementation", "Strategic oversight and governance", "Daily operations", "Incident response"]
+            },
+            {
+                id: 265,
+                domain: "Security Program Management and Oversight",
+                question: "Which approach to risk management considers the organization's overall risk profile?",
+                options: ["Point-in-time risk assessment", "Enterprise risk management", "Technical risk assessment", "Operational risk management"]
+            },
+            {
+                id: 266,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program alignment ensure?",
+                options: ["Minimal costs", "Security objectives support business objectives", "Technical complexity", "Staff satisfaction"]
+            },
+            {
+                id: 267,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of security assessment evaluates people, processes, and technology?",
+                options: ["Technical assessment", "Vulnerability assessment", "Holistic security assessment", "Compliance assessment"]
+            },
+            {
+                id: 268,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary benefit of security program benchmarking?",
+                options: ["Cost reduction", "Comparing performance against industry standards", "Eliminating all risks", "Simplifying processes"]
+            },
+            {
+                id: 269,
+                domain: "Security Program Management and Oversight",
+                question: "Which document should be updated when business processes change?",
+                options: ["Only technical procedures", "Security policies and procedures", "Only training materials", "Only audit reports"]
+            },
+            {
+                id: 270,
+                domain: "Security Program Management and Oversight",
+                question: "What does continuous improvement in security programs focus on?",
+                options: ["Maintaining status quo", "Ongoing enhancement based on lessons learned", "Reducing security measures", "Eliminating change"]
+            },
+            {
+                id: 271,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of security communication is most appropriate for executives?",
+                options: ["Technical details", "High-level risk and business impact summaries", "Configuration instructions", "Incident logs"]
+            },
+            {
+                id: 272,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main purpose of security program roadmaps?",
+                options: ["Documenting past activities", "Planning future security initiatives and improvements", "Listing current tools", "Recording incidents"]
+            },
+            {
+                id: 273,
+                domain: "Security Program Management and Oversight",
+                question: "Which factor is most important when prioritizing security investments?",
+                options: ["Cost alone", "Risk reduction and business value", "Vendor preferences", "Implementation ease"]
+            },
+            {
+                id: 274,
+                domain: "Security Program Management and Oversight",
+                question: "What does security culture encompass?",
+                options: ["Only technical controls", "Shared values, beliefs, and behaviors regarding security", "Only policies and procedures", "Only training programs"]
+            },
+            {
+                id: 275,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of contract clause addresses security responsibilities?",
+                options: ["Payment terms", "Service level agreements with security requirements", "Delivery schedules", "Warranty provisions"]
+            },
+            {
+                id: 276,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary goal of security program integration?",
+                options: ["Increasing complexity", "Coordinating security activities across the organization", "Reducing security measures", "Eliminating redundancy"]
+            },
+            {
+                id: 277,
+                domain: "Security Program Management and Oversight",
+                question: "Which approach helps ensure security requirements are considered in new projects?",
+                options: ["Security by obscurity", "Security by design", "Security through complexity", "Security by exception"]
+            },
+            {
+                id: 278,
+                domain: "Security Program Management and Oversight",
+                question: "What does supply chain risk management address?",
+                options: ["Only internal risks", "Risks from third-party suppliers and vendors", "Only financial risks", "Only technical risks"]
+            },
+            {
+                id: 279,
+                domain: "Security Program Management and Oversight",
+                question: "Which security program component addresses employee behavior and decision-making?",
+                options: ["Technical controls", "Security awareness and training", "Physical security", "Network monitoring"]
+            },
+            {
+                id: 280,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main benefit of security program automation?",
+                options: ["Eliminating human involvement", "Improving consistency and efficiency", "Reducing security measures", "Increasing complexity"]
+            },
+            {
+                id: 281,
+                domain: "Security Program Management and Oversight",
+                question: "Which stakeholder group typically provides budget approval for security programs?",
+                options: ["IT staff", "Security team", "Executive leadership", "End users"]
+            },
+            {
+                id: 282,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program sustainability focus on?",
+                options: ["Short-term fixes", "Long-term viability and continuous operation", "Cost reduction only", "Staff reduction"]
+            },
+            {
+                id: 283,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of security assessment should be performed before major system deployments?",
+                options: ["Post-deployment review", "Security architecture review", "Incident response test", "User satisfaction survey"]
+            },
+            {
+                id: 284,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary purpose of security program documentation?",
+                options: ["Creating paperwork", "Providing guidance and ensuring consistency", "Meeting audit requirements only", "Reducing liability"]
+            },
+            {
+                id: 285,
+                domain: "Security Program Management and Oversight",
+                question: "Which factor most influences security program success?",
+                options: ["Technology alone", "Management support and organizational commitment", "Budget size", "Team size"]
+            },
+            {
+                id: 286,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program resilience focus on?",
+                options: ["Preventing all incidents", "Ability to adapt and recover from disruptions", "Maintaining status quo", "Avoiding change"]
+            },
+            {
+                id: 287,
+                domain: "Security Program Management and Oversight",
+                question: "Which approach helps identify gaps between current and desired security states?",
+                options: ["Gap analysis", "Cost analysis", "Performance testing", "User surveys"]
+            },
+            {
+                id: 288,
+                domain: "Security Program Management and Oversight",
+                question: "What is the main purpose of security program reporting?",
+                options: ["Creating busy work", "Communicating program status and effectiveness to stakeholders", "Satisfying auditors only", "Documenting problems"]
+            },
+            {
+                id: 289,
+                domain: "Security Program Management and Oversight",
+                question: "Which element is essential for effective security program governance?",
+                options: ["Complex procedures", "Clear roles and responsibilities", "Maximum automation", "Minimal documentation"]
+            },
+            {
+                id: 290,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program optimization focus on?",
+                options: ["Increasing costs", "Improving efficiency and effectiveness", "Adding complexity", "Reducing all security measures"]
+            },
+            {
+                id: 291,
+                domain: "Security Program Management and Oversight",
+                question: "Which type of security review evaluates program effectiveness over time?",
+                options: ["Initial assessment", "Periodic program review", "Incident investigation", "Compliance audit"]
+            },
+            {
+                id: 292,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary benefit of security program standardization?",
+                options: ["Increased complexity", "Consistency and reduced management overhead", "Higher costs", "Slower implementation"]
+            },
+            {
+                id: 293,
+                domain: "Security Program Management and Oversight",
+                question: "Which approach helps ensure security program activities align with business priorities?",
+                options: ["Technology-first approach", "Business-risk alignment", "Cost minimization", "Vendor recommendations"]
+            },
+            {
+                id: 294,
+                domain: "Security Program Management and Oversight",
+                question: "What does effective security program communication require?",
+                options: ["Technical jargon", "Audience-appropriate messaging", "Maximum detail", "Minimal information"]
+            },
+            {
+                id: 295,
+                domain: "Security Program Management and Oversight",
+                question: "Which compliance standard focuses on healthcare information?",
+                options: ["PCI DSS", "HIPAA", "SOX", "GDPR"]
+            },
+            {
+                id: 296,
+                domain: "Security Program Management and Oversight",
+                question: "What is the primary purpose of risk appetite statements?",
+                options: ["To eliminate all risks", "To define acceptable levels of risk", "To increase risk-taking", "To ignore risk management"]
+            },
+            {
+                id: 297,
+                domain: "Security Program Management and Oversight",
+                question: "Which approach is most effective for measuring security program ROI?",
+                options: ["Only considering costs", "Measuring risk reduction and business value", "Counting security tools", "Focusing on compliance only"]
+            },
+            {
+                id: 298,
+                domain: "Security Program Management and Oversight",
+                question: "What does security program maturity assessment evaluate?",
+                options: ["Only technical capabilities", "Comprehensive security program effectiveness", "Budget allocation", "Staff experience"]
+            },
+            {
+                id: 299,
+                domain: "Security Program Management and Oversight",
+                question: "Which factor is most critical for successful security program implementation?",
+                options: ["Latest technology", "Strong leadership and organizational support", "Large budget", "Extensive documentation"]
+            }
+        ];
+
+        // Complete answer data with explanations for all 300 questions
+        function getAnswerData(questionId) {
+            const answerMap = {
+                // General Security Concepts (0-59)
+                0: { correct: 2, explanation: "Availability ensures that data and resources are accessible to authorized users when needed. It's one of the three core principles of the CIA Triad." },
+                1: { correct: 1, explanation: "The principle of least privilege states that users should only be granted the minimum level of access necessary to perform their job functions." },
+                2: { correct: 2, explanation: "A fingerprint scan is a biometric authentication factor, which falls under 'something you are' - physical characteristics unique to an individual." },
+                3: { correct: 1, explanation: "Data classification helps organizations determine the appropriate level of protection and handling procedures based on data sensitivity and value." },
+                4: { correct: 1, explanation: "Separation of duties requires that critical or sensitive tasks be divided between multiple people to prevent fraud and errors." },
+                5: { correct: 2, explanation: "Non-repudiation prevents someone from denying that they performed a specific action, typically achieved through digital signatures and logging." },
+                6: { correct: 1, explanation: "Mandatory Access Control (MAC) uses security labels and clearance levels, commonly seen in military and government environments." },
+                7: { correct: 2, explanation: "Identification is claiming an identity (like providing a username), while authentication is verifying that claimed identity (like providing a password)." },
+                8: { correct: 1, explanation: "Defense in depth implements multiple layers of security controls to provide comprehensive protection against various threats." },
+                9: { correct: 2, explanation: "A firewall is a technical (logical) control that uses technology to enforce security policies and protect network resources." },
+                10: { correct: 3, explanation: "Risk transference involves shifting risk to another party, such as purchasing insurance to cover potential losses." },
+                11: { correct: 1, explanation: "Security awareness programs educate users about security threats, best practices, and their role in maintaining organizational security." },
+                12: { correct: 1, explanation: "Due care refers to the ongoing effort and reasonable steps taken to protect assets and ensure security measures remain effective." },
+                13: { correct: 2, explanation: "Data integrity ensures that information remains accurate, complete, and unaltered except through authorized changes." },
+                14: { correct: 1, explanation: "Multi-factor authentication (MFA) combines two or more authentication factors to provide stronger security than single-factor authentication." },
+                15: { correct: 1, explanation: "An acceptable use policy defines what constitutes appropriate and inappropriate use of organizational IT resources and systems." },
+                16: { correct: 2, explanation: "Need to know is a principle stating that individuals should only access information that is specifically required for their job responsibilities." },
+                17: { correct: 2, explanation: "Employee security training is an administrative control that establishes policies, procedures, and education programs." },
+                18: { correct: 2, explanation: "Social engineering attacks target human psychology and behavior rather than technical vulnerabilities to gain unauthorized access or information." },
+                19: { correct: 1, explanation: "The primary purpose of encryption is to ensure data confidentiality by making information unreadable to unauthorized parties." },
+                20: { correct: 1, explanation: "Quantitative risk assessment uses numerical values, calculations, and statistical methods to evaluate risks in monetary terms." },
+                21: { correct: 2, explanation: "Confidentiality protects against unauthorized disclosure of sensitive information to people who should not have access to it." },
+                22: { correct: 2, explanation: "The NIST Cybersecurity Framework provides a comprehensive structure for organizations to manage and reduce cybersecurity risks." },
+                23: { correct: 1, explanation: "Zero-trust security operates on the principle of 'never trust, always verify,' requiring verification for all users and devices regardless of location." },
+                24: { correct: 2, explanation: "A full backup includes all selected data and systems, providing a complete snapshot that can be used for full restoration." },
+                25: { correct: 1, explanation: "A privacy impact assessment evaluates how personal information is collected, used, shared, and maintained to identify privacy risks." },
+                26: { correct: 1, explanation: "Recovery Time Objective (RTO) defines the maximum acceptable time to restore systems and resume normal operations after a disaster." },
+                27: { correct: 1, explanation: "A service level agreement (SLA) defines the expected levels of service, performance metrics, and responsibilities between parties." },
+                28: { correct: 2, explanation: "Physical security controls include locks, barriers, guards, and other measures that protect physical assets and facilities." },
+                29: { correct: 1, explanation: "Business impact analysis (BIA) assesses the potential effects of business disruptions and helps prioritize recovery efforts." },
+                30: { correct: 2, explanation: "Separation of duties ensures that no single person can complete a critical process alone, preventing fraud and errors." },
+                31: { correct: 2, explanation: "Black box testing examines systems without prior knowledge of internal workings, simulating external attacker perspectives." },
+                32: { correct: 1, explanation: "Recovery Point Objective (RPO) defines the maximum acceptable amount of data loss measured in time from the last backup." },
+                33: { correct: 1, explanation: "Incident response aims to minimize damage from security incidents and restore normal operations while preserving evidence." },
+                34: { correct: 2, explanation: "Corrective controls operate after an incident occurs to limit damage and restore systems to normal operation." },
+                35: { correct: 1, explanation: "Accountability ensures that actions can be traced back to specific individuals, supporting audit trails and responsibility." },
+                36: { correct: 0, explanation: "The Bell-LaPadula model focuses on data flow and confidentiality, preventing information from flowing to lower security levels." },
+                37: { correct: 1, explanation: "A risk register documents identified risks, their likelihood and impact, and the strategies for managing each risk." },
+                38: { correct: 1, explanation: "Reasonable security ensures that security measures are appropriate and proportional to the risks and assets being protected." },
+                39: { correct: 2, explanation: "Deterrent controls are designed to discourage potential attackers by demonstrating that security measures are in place." },
+                40: { correct: 1, explanation: "Usability in security design ensures that security measures are easy to use and don't create barriers to legitimate access." },
+                41: { correct: 1, explanation: "Asset classification determines the appropriate level of protection based on the value and sensitivity of assets." },
+                42: { correct: 2, explanation: "A hot site is a fully equipped disaster recovery facility that can be activated immediately with minimal downtime." },
+                43: { correct: 1, explanation: "The Biba integrity model prevents unauthorized modification of data, focusing on maintaining data integrity rather than confidentiality." },
+                44: { correct: 1, explanation: "Due care requires organizations to exercise reasonable care and take appropriate steps to protect assets and stakeholders." },
+                45: { correct: 1, explanation: "Role-based access control (RBAC) grants access based on job functions and roles rather than individual identity." },
+                46: { correct: 2, explanation: "Failure mode analysis examines potential points of failure in systems and processes to prevent or mitigate problems." },
+                47: { correct: 1, explanation: "Security baselines establish minimum security standards that must be implemented across systems and processes." },
+                48: { correct: 1, explanation: "Open design principle states that security should not depend on keeping the design secret, but on key secrecy." },
+                49: { correct: 1, explanation: "Differential backup includes only changes made since the last full backup, providing faster backup times than full backups." },
+                50: { correct: 2, explanation: "The Clark-Wilson model was designed for commercial environments, focusing on integrity and proper transaction processing." },
+                51: { correct: 1, explanation: "Configuration management maintains consistent system configurations and controls changes to prevent security drift." },
+                52: { correct: 1, explanation: "Data maximization refers to collecting excessive amounts of data beyond what's necessary, violating privacy principles." },
+                53: { correct: 1, explanation: "A non-disclosure agreement (NDA) legally protects confidential information shared between parties from unauthorized disclosure." },
+                54: { correct: 2, explanation: "Accountability ensures individuals can be held responsible for their actions through audit trails and monitoring." },
+                55: { correct: 1, explanation: "Change management provides structured processes to control and document changes while minimizing security risks." },
+                56: { correct: 1, explanation: "Detective controls identify security events as they occur, such as intrusion detection systems and security monitoring." },
+                57: { correct: 1, explanation: "Privacy by design builds privacy protections into systems from the beginning rather than adding them as an afterthought." },
+                58: { correct: 1, explanation: "Lessons learned captures knowledge from security incidents to improve future prevention and response efforts." },
+                59: { correct: 1, explanation: "Threat modeling systematically identifies and analyzes potential threats to help design appropriate security measures." },
+
+                // Threats, Vulnerabilities, and Mitigations (60-119)
+                60: { correct: 1, explanation: "A virus is malware that replicates by attaching itself to other programs and spreads when those programs are executed." },
+                61: { correct: 2, explanation: "Denial of Service (DoS) attacks overwhelm systems with traffic or requests to make them unavailable to legitimate users." },
+                62: { correct: 2, explanation: "Zero-day vulnerabilities are unknown to vendors and security researchers, with no available patches or fixes." },
+                63: { correct: 1, explanation: "Pretexting creates a fabricated scenario to build trust and manipulate victims into revealing sensitive information." },
+                64: { correct: 2, explanation: "Cross-site scripting (XSS) injects malicious scripts into web applications that execute in users' browsers." },
+                65: { correct: 2, explanation: "Rootkits provide unauthorized access while hiding their presence using stealth techniques to avoid detection." },
+                66: { correct: 1, explanation: "SQL injection attacks manipulate database queries through input fields to steal or manipulate database information." },
+                67: { correct: 1, explanation: "Man-in-the-middle attacks intercept communications between two parties, potentially eavesdropping or altering data." },
+                68: { correct: 2, explanation: "Ransomware encrypts victim files and demands payment for the decryption key to restore access." },
+                69: { correct: 1, explanation: "Authenticated vulnerability scanning provides more comprehensive results by using credentials to access systems internally." },
+                70: { correct: 1, explanation: "Penetration testing simulates real-world attacks to identify vulnerabilities and test security defenses." },
+                71: { correct: 2, explanation: "Tailgating involves following authorized personnel through secure doors without proper authentication." },
+                72: { correct: 1, explanation: "Cross-site request forgery (CSRF) exploits trust between websites and browsers to perform unauthorized actions." },
+                73: { correct: 1, explanation: "Polymorphism allows malware to change its code structure to avoid signature-based detection methods." },
+                74: { correct: 2, explanation: "Threats are potential dangers that could exploit vulnerabilities, while vulnerabilities are weaknesses in systems." },
+                75: { correct: 2, explanation: "Phishing uses fraudulent emails to trick recipients into revealing sensitive information or installing malware." },
+                76: { correct: 1, explanation: "Remote code execution vulnerabilities allow attackers to run arbitrary commands on target systems." },
+                77: { correct: 3, explanation: "Sandbox analysis examines malware behavior in isolated, controlled environments to understand its functionality." },
+                78: { correct: 1, explanation: "Threat intelligence provides actionable information about current and emerging threats to improve security decisions." },
+                79: { correct: 2, explanation: "Smishing uses SMS text messages to conduct phishing attacks targeting mobile device users." },
+                80: { correct: 2, explanation: "Trojans appear to be legitimate software but contain hidden malicious functionality." },
+                81: { correct: 1, explanation: "Static analysis examines code structure and content without executing the program." },
+                82: { correct: 1, explanation: "Advanced Persistent Threats (APTs) maintain long-term, stealthy presence in networks for espionage or data theft." },
+                83: { correct: 2, explanation: "Directory traversal attacks manipulate file paths to access files outside the intended directory structure." },
+                84: { correct: 0, explanation: "Distributed Denial of Service (DDoS) attacks use multiple compromised systems to overwhelm targets with traffic." },
+                85: { correct: 2, explanation: "Baiting attacks leave infected storage devices or attractive downloads for victims to find and use." },
+                86: { correct: 1, explanation: "Input validation prevents malicious or malformed input from compromising application security and functionality." },
+                87: { correct: 2, explanation: "Buffer overflow attacks send more data than allocated memory can handle, potentially allowing code execution." },
+                88: { correct: 0, explanation: "Banking Trojans specifically target financial transactions and credentials for monetary theft." },
+                89: { correct: 3, explanation: "All these techniques (input validation, parameterized queries, stored procedures) help prevent SQL injection attacks." },
+                90: { correct: 1, explanation: "Watering hole attacks compromise websites frequently visited by target users to infect their systems." },
+                91: { correct: 2, explanation: "Common Vulnerability Scoring System (CVSS) provides standardized severity ratings for security vulnerabilities." },
+                92: { correct: 1, explanation: "Vishing uses voice communications (phone calls) to conduct social engineering attacks." },
+                93: { correct: 1, explanation: "Process injection hides malware within legitimate running processes to evade detection." },
+                94: { correct: 1, explanation: "Fileless malware operates entirely in memory without writing files to disk, making detection more difficult." },
+                95: { correct: 1, explanation: "Pharming redirects users to malicious websites through DNS poisoning or hosts file modification." },
+                96: { correct: 1, explanation: "Privilege escalation vulnerabilities allow attackers to gain higher-level access than originally granted." },
+                97: { correct: 3, explanation: "All these controls (input validation, output encoding, Content Security Policy) help prevent XSS attacks." },
+                98: { correct: 1, explanation: "Threat hunting proactively searches for threats that may have evaded automated detection systems." },
+                99: { correct: 0, explanation: "IoT botnet attacks specifically target Internet of Things devices to create networks of compromised devices." },
+                100: { correct: 1, explanation: "Vulnerability management systematically identifies, assesses, prioritizes, and remediates security vulnerabilities." },
+                101: { correct: 0, explanation: "Time of check/time of use (TOCTOU) attacks exploit race conditions between security checks and resource usage." },
+                102: { correct: 1, explanation: "Spyware is specifically designed to secretly collect and transmit sensitive information." },
+                103: { correct: 0, explanation: "Honeypots create false network services to detect and analyze attacker behavior and techniques." },
+                104: { correct: 1, explanation: "Supply chain attacks compromise trusted third-party vendors or suppliers to reach primary targets." },
+                105: { correct: 0, explanation: "Information disclosure vulnerabilities allow unauthorized access to sensitive data or system information." },
+                106: { correct: 2, explanation: "Social engineering manipulates human psychology rather than exploiting technical vulnerabilities." },
+                107: { correct: 3, explanation: "All these measures (ASLR, DEP, stack canaries) help prevent buffer overflow attacks." },
+                108: { correct: 1, explanation: "Malware analysis helps understand malware behavior, develop signatures, and create effective countermeasures." },
+                109: { correct: 3, explanation: "All these methods (evil twin, rogue access points, WEP cracking) exploit wireless network weaknesses." },
+                110: { correct: 1, explanation: "Dynamic Application Security Testing (DAST) tests running web applications for vulnerabilities." },
+                111: { correct: 3, explanation: "All these techniques (CSRF tokens, same-origin policy, referrer validation) help protect against CSRF attacks." },
+                112: { correct: 1, explanation: "Reconnaissance gathers intelligence about targets to plan and execute effective attacks." },
+                113: { correct: 0, explanation: "Mobile malware is specifically designed to target mobile device operating systems and applications." },
+                114: { correct: 1, explanation: "Logic bombs remain dormant until specific conditions or triggers activate their malicious payload." },
+                115: { correct: 2, explanation: "Black box testing simulates external attacks without prior knowledge of system internals." },
+                116: { correct: 0, explanation: "Timing attacks exploit variations in processing time to extract sensitive information." },
+                117: { correct: 2, explanation: "Data backup creates multiple copies of critical data to ensure availability during system failures or attacks." },
+                118: { correct: 1, explanation: "Attack surface reduction minimizes potential entry points and exposure to reduce overall security risk." },
+                119: { correct: 2, explanation: "Whaling specifically targets high-value individuals like executives or key personnel for social engineering attacks." },
+
+                // Security Architecture (120-179)
+                120: { correct: 1, explanation: "VLANs (Virtual Local Area Networks) create separate broadcast domains for network segmentation without physical separation." },
+                121: { correct: 1, explanation: "A DMZ isolates public-facing services from internal networks, providing an additional security layer." },
+                122: { correct: 1, explanation: "Zero trust security operates on 'never trust, always verify,' requiring verification for all access requests." },
+                123: { correct: 2, explanation: "Application firewalls (proxy firewalls) operate at Layer 7 and can inspect application-specific content." },
+                124: { correct: 3, explanation: "WireGuard provides modern cryptography and improved security compared to older VPN protocols." },
+                125: { correct: 1, explanation: "Jump servers provide centralized access control and monitoring for administrative access to sensitive systems." },
+                126: { correct: 2, explanation: "Infrastructure as a Service (IaaS) gives customers the most control over security configuration and management." },
+                127: { correct: 1, explanation: "Network Access Control (NAC) determines which devices can connect to the network based on security policies." },
+                128: { correct: 3, explanation: "WPA3 provides the strongest wireless security with improved encryption and authentication methods." },
+                129: { correct: 1, explanation: "Application load balancers operate at Layer 7 and can make routing decisions based on application content." },
+                130: { correct: 1, explanation: "Defense in depth implements multiple layers of security controls to provide comprehensive protection." },
+                131: { correct: 1, explanation: "Microsegmentation creates fine-grained security zones to limit lateral movement and contain threats." },
+                132: { correct: 2, explanation: "SSL/TLS intercepting proxies can decrypt, inspect, and re-encrypt HTTPS traffic for security analysis." },
+                133: { correct: 1, explanation: "Containers provide application isolation and immutable infrastructure for improved security." },
+                134: { correct: 1, explanation: "Identity providers handle user authentication and provide identity assertions to other systems." },
+                135: { correct: 2, explanation: "Transport Layer Security (TLS) provides encryption for data transmitted over networks." },
+                136: { correct: 2, explanation: "Next-generation firewalls (NGFW) provide comprehensive threat prevention for both inbound and outbound traffic." },
+                137: { correct: 1, explanation: "Infrastructure as Code (IaC) ensures consistent, repeatable, and secure infrastructure deployments." },
+                138: { correct: 0, explanation: "The shared responsibility model defines security responsibilities between cloud providers and customers." },
+                139: { correct: 2, explanation: "VPNs establish encrypted tunnels for secure communication over untrusted networks." },
+                140: { correct: 1, explanation: "Physical access controls like locks and card readers prevent unauthorized physical access to infrastructure." },
+                141: { correct: 1, explanation: "Network segregation separates different types of traffic and systems to limit access and contain threats." },
+                142: { correct: 1, explanation: "Wildcard certificates can secure multiple subdomains under a single domain with one certificate." },
+                143: { correct: 1, explanation: "Web Application Firewalls (WAF) specifically protect against web-based attacks like SQL injection and XSS." },
+                144: { correct: 1, explanation: "Microservices architecture isolates components using APIs, limiting the impact of security breaches." },
+                145: { correct: 1, explanation: "Database servers typically reside in internal networks with restricted access from external sources." },
+                146: { correct: 1, explanation: "SSH (Secure Shell) provides encrypted remote access for secure system administration." },
+                147: { correct: 1, explanation: "Email security gateways filter malicious emails, attachments, and links before reaching users." },
+                148: { correct: 1, explanation: "Hardware Security Modules (HSM) provide secure key generation, storage, and management for enterprises." },
+                149: { correct: 1, explanation: "Reverse proxies protect servers by handling client requests and can provide load balancing and caching." },
+                150: { correct: 1, explanation: "Zero trust treats all network traffic as potentially malicious and requires verification for all access." },
+                151: { correct: 2, explanation: "Disk encryption is a technical control that uses technology to protect data at rest." },
+                152: { correct: 1, explanation: "Private cloud deployments provide the highest level of control over infrastructure and security." },
+                153: { correct: 1, explanation: "Security orchestration platforms automate and coordinate security processes across multiple tools." },
+                154: { correct: 2, explanation: "Next-generation firewalls can perform deep packet inspection to analyze application-layer content." },
+                155: { correct: 1, explanation: "Single Sign-On (SSO) improves user experience while providing centralized access control and monitoring." },
+                156: { correct: 2, explanation: "Timestamps and nonces prevent replay attacks by ensuring authentication requests are time-limited and unique." },
+                157: { correct: 1, explanation: "Symmetric encryption is more efficient for large amounts of data due to faster processing speeds." },
+                158: { correct: 1, explanation: "Microsegmentation prevents lateral movement by creating security boundaries within networks." },
+                159: { correct: 1, explanation: "Certificate Authorities (CA) issue, validate, and manage digital certificates for secure communications." },
+                160: { correct: 2, explanation: "Disk-to-disk backup provides the fastest recovery times compared to tape or other backup methods." },
+                161: { correct: 1, explanation: "Content Delivery Networks (CDN) provide DDoS protection and improve availability through distributed infrastructure." },
+                162: { correct: 1, explanation: "Digital signatures ensure data integrity by detecting any unauthorized modifications during transmission." },
+                163: { correct: 1, explanation: "Periodic architecture assessments should be performed regularly to identify security gaps and improvements." },
+                164: { correct: 3, explanation: "All these cloud security services (CASB, CSPM, CWPP) provide continuous monitoring capabilities." },
+                165: { correct: 1, explanation: "Network Time Protocol (NTP) synchronizes system clocks for accurate timestamps in security logs and events." },
+                166: { correct: 2, explanation: "Security architecture validation testing ensures that security controls are properly implemented and effective." },
+                167: { correct: 1, explanation: "Software-Defined Perimeters (SDP) provide dynamic, granular access control based on identity and context." },
+                168: { correct: 2, explanation: "Customers are always responsible for data classification and protection regardless of cloud service model." },
+                169: { correct: 1, explanation: "SIEM systems centralize security monitoring and analysis across the entire IT infrastructure." },
+                170: { correct: 3, explanation: "All these practices (input validation, output encoding, parameterized queries) help prevent injection attacks." },
+                171: { correct: 1, explanation: "API security gateways secure and monitor API communications, enforcing authentication and rate limiting." },
+                172: { correct: 1, explanation: "Network segmentation provides the best security for IoT devices by isolating them from critical systems." },
+                173: { correct: 1, explanation: "Secure boot ensures only trusted, cryptographically verified software loads during the boot process." },
+                174: { correct: 1, explanation: "Full disk encryption protects data at rest by encrypting entire storage devices." },
+                175: { correct: 1, explanation: "Privileged Access Management (PAM) controls and monitors access to high-privilege accounts and systems." },
+                176: { correct: 1, explanation: "Service mesh architectures provide security policies and controls specifically designed for microservices environments." },
+                177: { correct: 1, explanation: "Secure enclaves provide hardware-level isolation and protection for sensitive code and data." },
+                178: { correct: 0, explanation: "Container security requires both image scanning for vulnerabilities and runtime protection monitoring." },
+                179: { correct: 1, explanation: "Zero Trust Network Access (ZTNA) provides granular access control based on user identity, device, and context." },
+
+                // Security Operations (180-239)
+                180: { correct: 1, explanation: "Incident response aims to minimize impact and restore normal operations while preserving evidence for investigation." },
+                181: { correct: 3, explanation: "The analysis phase determines what happened during the incident, including attack methods and impact assessment." },
+                182: { correct: 2, explanation: "User and Entity Behavior Analytics (UEBA) establishes behavioral baselines and detects anomalous activities." },
+                183: { correct: 1, explanation: "Log correlation analyzes relationships between events across multiple sources to identify attack patterns." },
+                184: { correct: 1, explanation: "Security Operations Centers (SOC) provide centralized security monitoring, detection, and incident response." },
+                185: { correct: 1, explanation: "Mean Time to Detection (MTTD) measures how quickly security incidents are identified after they occur." },
+                186: { correct: 3, explanation: "Technical intelligence provides specific indicators of compromise (IoCs) like IP addresses, hashes, and signatures." },
+                187: { correct: 3, explanation: "Complete isolation immediately disconnects affected systems from all networks to prevent spread." },
+                188: { correct: 1, explanation: "Digital forensics involves collecting, preserving, and analyzing digital evidence from computers and networks." },
+                189: { correct: 0, explanation: "Full backups provide the fastest recovery but require the most storage space since they copy all data." },
+                190: { correct: 1, explanation: "Volatility order prioritizes evidence collection based on how quickly data disappears from memory and storage." },
+                191: { correct: 0, explanation: "Security Orchestration, Automation and Response (SOAR) platforms automate responses to security events." },
+                192: { correct: 1, explanation: "Threat hunting proactively searches for threats that may have evaded automated detection systems." },
+                193: { correct: 3, explanation: "The lessons learned phase captures knowledge to prevent similar incidents and improve response procedures." },
+                194: { correct: 1, explanation: "Static analysis examines malware code structure without executing it, avoiding potential system infection." },
+                195: { correct: 0, explanation: "Wireshark is a network protocol analyzer commonly used for network traffic analysis and troubleshooting." },
+                196: { correct: 1, explanation: "Log retention policies ensure logs are available for security analysis, incident investigation, and compliance requirements." },
+                197: { correct: 2, explanation: "Hybrid incident response teams combine internal staff with external security experts and consultants." },
+                198: { correct: 1, explanation: "Chain of custody ensures evidence integrity and legal admissibility by documenting who handled evidence and when." },
+                199: { correct: 1, explanation: "Mean Time to Recovery (MTTR) measures how quickly systems are restored to normal operation after incidents." },
+                200: { correct: 3, explanation: "Strategic intelligence focuses on adversary capabilities, intentions, and long-term threat trends." },
+                201: { correct: 1, explanation: "Partial isolation allows continued monitoring of attacker activity while limiting their access and impact." },
+                202: { correct: 1, explanation: "Security awareness training educates users about threats, best practices, and their role in organizational security." },
+                203: { correct: 2, explanation: "Incremental backups only include changes since the last backup of any type, minimizing backup time and storage." },
+                204: { correct: 1, explanation: "Data sanitization ensures data cannot be recovered from storage media through secure deletion methods." },
+                205: { correct: 2, explanation: "Behavioral detection uses machine learning to identify anomalies and deviations from normal patterns." },
+                206: { correct: 1, explanation: "Eradication removes threats and vulnerabilities from systems to prevent reinfection or continued compromise." },
+                207: { correct: 2, explanation: "Tabletop exercises test incident response procedures through facilitated discussion and scenario walkthroughs." },
+                208: { correct: 1, explanation: "Playbook automation provides standardized, repeatable response procedures that can be executed consistently." },
+                209: { correct: 1, explanation: "Physical imaging creates exact bit-by-bit copies of storage media for forensic analysis." },
+                210: { correct: 1, explanation: "Security metrics and KPIs measure the effectiveness and performance of security programs and controls." },
+                211: { correct: 2, explanation: "Operational intelligence provides information about specific attack campaigns and threat actor activities." },
+                212: { correct: 2, explanation: "The recovery phase focuses on restoring affected systems and returning to normal business operations." },
+                213: { correct: 1, explanation: "Dynamic analysis examines malware behavior by executing it in controlled, monitored environments." },
+                214: { correct: 1, explanation: "Security automation improves response times and consistency while reducing human error and workload." },
+                215: { correct: 2, explanation: "Security logs specifically record authentication events, access attempts, and other security-related activities." },
+                216: { correct: 1, explanation: "Business continuity planning ensures essential business operations can continue during and after disruptions." },
+                217: { correct: 3, explanation: "Critical incident classification requires immediate attention due to severe impact on business operations." },
+                218: { correct: 1, explanation: "Vulnerability management systematically identifies, prioritizes, and remediates security vulnerabilities." },
+                219: { correct: 2, explanation: "Grandfather-father-son (GFS) backup strategy combines full, differential, and incremental backups for optimal coverage." },
+                220: { correct: 1, explanation: "Attribution in threat intelligence refers to identifying the actors, groups, or nations responsible for attacks." },
+                221: { correct: 1, explanation: "Internal penetration testing simulates insider threats and tests security from within the organization." },
+                222: { correct: 1, explanation: "Threat intelligence sharing improves collective defense by sharing indicators and tactics across organizations." },
+                223: { correct: 2, explanation: "Cold sites have the longest recovery time as they require equipment installation and configuration." },
+                224: { correct: 1, explanation: "Security orchestration coordinates and automates responses across multiple security tools and platforms." },
+                225: { correct: 1, explanation: "Timeline analysis reconstructs the sequence of events during security incidents to understand attack progression." },
+                226: { correct: 1, explanation: "Security information sharing organizations provide timely threat intelligence to member organizations." },
+                227: { correct: 2, explanation: "Air gapping physically disconnects systems from all networks to provide complete isolation." },
+                228: { correct: 1, explanation: "Patch management prioritization considers criticality, exploitability, and business impact to allocate resources effectively." },
+                229: { correct: 2, explanation: "Public notifications are external communications sent to customers, partners, and other external stakeholders." },
+                230: { correct: 1, explanation: "Security baselines establish minimum security standards that must be implemented across all systems." },
+                231: { correct: 1, explanation: "SIEM systems use statistical methods and correlation rules to identify anomalies in log data." },
+                232: { correct: 1, explanation: "The identification phase determines whether a security incident has actually occurred and requires response." },
+                233: { correct: 3, explanation: "Technical intelligence provides immediately actionable indicators like IP addresses, domains, and file hashes." },
+                234: { correct: 1, explanation: "Lessons learned focuses on process improvement and prevention rather than blame assignment." },
+                235: { correct: 1, explanation: "Configuration management maintains system integrity by controlling and monitoring configuration changes." },
+                236: { correct: 1, explanation: "Security event correlation identifies patterns and relationships between seemingly unrelated security events." },
+                237: { correct: 3, explanation: "Full interruption tests involve actual system failover to test complete disaster recovery procedures." },
+                238: { correct: 1, explanation: "Automated incident response provides faster, more consistent responses while reducing human error." },
+                239: { correct: 1, explanation: "Evidence preservation ensures digital evidence remains unchanged and admissible in legal proceedings." },
+
+                // Security Program Management and Oversight (240-299)
+                240: { correct: 1, explanation: "Security governance frameworks provide organizational structure for managing security risks and ensuring regulatory compliance." },
+                241: { correct: 1, explanation: "Security policies define high-level security objectives, principles, and management's commitment to security." },
+                242: { correct: 1, explanation: "Risk management identifies, assesses, and mitigates risks to acceptable levels based on organizational risk tolerance." },
+                243: { correct: 2, explanation: "PCI DSS (Payment Card Industry Data Security Standard) specifically secures payment card transaction environments." },
+                244: { correct: 1, explanation: "Due diligence requires ongoing reasonable care and effort to protect assets and stakeholders." },
+                245: { correct: 1, explanation: "Quantitative risk assessment uses numerical values, probabilities, and monetary calculations to evaluate risks." },
+                246: { correct: 1, explanation: "Security awareness training educates employees about security threats and their responsibilities in protecting organizational assets." },
+                247: { correct: 1, explanation: "Security procedures provide detailed, step-by-step instructions for implementing and maintaining security policies." },
+                248: { correct: 1, explanation: "Regular security audits identify compliance gaps, security weaknesses, and areas for improvement." },
+                249: { correct: 3, explanation: "Risk transfer shifts risk to another party, commonly through insurance policies or contractual agreements." },
+                250: { correct: 1, explanation: "The NIST Cybersecurity Framework provides a comprehensive structure for managing and reducing cybersecurity risks." },
+                251: { correct: 2, explanation: "Administrative controls are implemented through policies, procedures, training, and other management activities." },
+                252: { correct: 1, explanation: "Business Impact Analysis (BIA) assesses the potential effects of business disruptions on operations and revenue." },
+                253: { correct: 2, explanation: "General Data Protection Regulation (GDPR) applies to organizations processing personal data of EU citizens." },
+                254: { correct: 1, explanation: "Security program maturity measures the effectiveness, sophistication, and advancement of security practices." },
+                255: { correct: 2, explanation: "Third-party audits are performed by external, independent auditors to ensure objectivity and credibility." },
+                256: { correct: 1, explanation: "Vendor risk management assesses and mitigates security risks from third-party suppliers and service providers." },
+                257: { correct: 2, explanation: "Security standards establish specific, measurable minimum requirements that must be implemented." },
+                258: { correct: 1, explanation: "Return on Security Investment (ROSI) measures the cost-effectiveness and value of security investments." },
+                259: { correct: 2, explanation: "High risks require immediate attention and action due to their potential significant impact on the organization." },
+                260: { correct: 1, explanation: "Security metrics and KPIs measure security program effectiveness, performance, and improvement over time." },
+                261: { correct: 2, explanation: "Sarbanes-Oxley (SOX) Act focuses on financial reporting controls and corporate governance requirements." },
+                262: { correct: 1, explanation: "Privacy by design builds privacy protections into systems from the beginning of the development process." },
+                263: { correct: 1, explanation: "Role-based training provides specific security education tailored to individual job functions and responsibilities." },
+                264: { correct: 1, explanation: "Security steering committees provide strategic oversight, governance, and decision-making for security programs." },
+                265: { correct: 1, explanation: "Enterprise risk management considers the organization's overall risk profile across all business areas." },
+                266: { correct: 1, explanation: "Security program alignment ensures security objectives support and enable business objectives and strategies." },
+                267: { correct: 2, explanation: "Holistic security assessments evaluate the complete security posture including people, processes, and technology." },
+                268: { correct: 1, explanation: "Security program benchmarking compares organizational security performance against industry standards and best practices." },
+                269: { correct: 1, explanation: "Security policies and procedures should be updated when business processes change to maintain effectiveness." },
+                270: { correct: 1, explanation: "Continuous improvement focuses on ongoing enhancement of security programs based on lessons learned and feedback." },
+                271: { correct: 1, explanation: "Executive communications should focus on high-level risk summaries and business impact rather than technical details." },
+                272: { correct: 1, explanation: "Security program roadmaps plan future security initiatives, improvements, and strategic direction." },
+                273: { correct: 1, explanation: "Security investment prioritization should consider risk reduction potential and business value, not just cost." },
+                274: { correct: 1, explanation: "Security culture encompasses shared values, beliefs, and behaviors regarding security throughout the organization." },
+                275: { correct: 1, explanation: "Service level agreements with security requirements address security responsibilities and expectations in contracts." },
+                276: { correct: 1, explanation: "Security program integration coordinates security activities across the organization to ensure comprehensive coverage." },
+                277: { correct: 1, explanation: "Security by design ensures security requirements are considered and implemented from project inception." },
+                278: { correct: 1, explanation: "Supply chain risk management addresses risks from third-party suppliers, vendors, and business partners." },
+                279: { correct: 1, explanation: "Security awareness and training programs address employee behavior and security decision-making capabilities." },
+                280: { correct: 1, explanation: "Security program automation improves consistency, efficiency, and reduces human error in security processes." },
+                281: { correct: 2, explanation: "Executive leadership typically provides budget approval and strategic direction for security programs." },
+                282: { correct: 1, explanation: "Security program sustainability focuses on long-term viability, continuous operation, and ongoing effectiveness." },
+                283: { correct: 1, explanation: "Security architecture reviews should be performed before major deployments to identify and address security gaps." },
+                284: { correct: 1, explanation: "Security program documentation provides guidance, ensures consistency, and supports knowledge transfer." },
+                285: { correct: 1, explanation: "Management support and organizational commitment are the most critical factors for security program success." },
+                286: { correct: 1, explanation: "Security program resilience focuses on the ability to adapt, recover, and continue operating during disruptions." },
+                287: { correct: 0, explanation: "Gap analysis identifies differences between current security state and desired security objectives." },
+                288: { correct: 1, explanation: "Security program reporting communicates program status, effectiveness, and value to stakeholders." },
+                289: { correct: 1, explanation: "Clear roles and responsibilities are essential for effective security program governance and accountability." },
+                290: { correct: 1, explanation: "Security program optimization focuses on improving efficiency and effectiveness while managing costs." },
+                291: { correct: 1, explanation: "Periodic program reviews evaluate security program effectiveness and identify improvement opportunities over time." },
+                292: { correct: 1, explanation: "Security program standardization provides consistency and reduces management overhead across the organization." },
+                293: { correct: 1, explanation: "Business-risk alignment ensures security program activities support business priorities and objectives." },
+                294: { correct: 1, explanation: "Effective security communication requires audience-appropriate messaging tailored to stakeholder needs." },
+                295: { correct: 1, explanation: "HIPAA (Health Insurance Portability and Accountability Act) focuses on protecting healthcare information." },
+                296: { correct: 1, explanation: "Risk appetite statements define the acceptable levels of risk an organization is willing to take." },
+                297: { correct: 1, explanation: "Measuring security ROI requires considering both risk reduction and business value, not just costs." },
+                298: { correct: 1, explanation: "Security program maturity assessment evaluates comprehensive security program effectiveness across all domains." },
+                299: { correct: 1, explanation: "Strong leadership and organizational support are the most critical factors for successful security program implementation." }
+            };
+            return answerMap[questionId] || { correct: 0, explanation: "Review the Security+ study materials for this topic area." };
+        }
+
+        // Global variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let attempted = 0;
+        let selectedAnswer = null;
+        let answered = false;
+        let currentTestType = 'full';
+        let currentQuestions = [];
+        let allQuestions = questions;
+        
+        // Timer variables
+        let timerInterval = null;
+        let timeRemaining = 90 * 60; // 90 minutes in seconds
+        let startTime = null;
+
+        // Timer functions
+        function startTimer() {
+            startTime = Date.now();
+            timeRemaining = 90 * 60; // Reset to 90 minutes
+            
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                // Warning when 10 minutes left
+                if (timeRemaining <= 10 * 60) {
+                    document.getElementById('timerContainer').classList.add('warning');
+                }
+                
+                // Time's up
+                if (timeRemaining <= 0) {
+                    timeUp();
+                }
+            }, 1000);
+        }
+        
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        function timeUp() {
+            stopTimer();
+            alert('Time is up! Your test will be submitted automatically.');
+            showFinalScore();
+        }
+        
+        function getElapsedTime() {
+            if (!startTime) return "00:00";
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Function to shuffle array elements
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Function to shuffle question options and update correct answer index
+        function shuffleQuestionOptions(question) {
+            const answerData = getAnswerData(question.id);
+            const shuffledQuestion = { ...question };
+            const optionsWithIndex = question.options.map((option, index) => ({ option, index }));
+            const shuffledOptions = shuffleArray(optionsWithIndex);
+            
+            shuffledQuestion.options = shuffledOptions.map(item => item.option);
+            shuffledQuestion.correctIndex = shuffledOptions.findIndex(item => item.index === answerData.correct);
+            
+            return shuffledQuestion;
+        }
+
+        function startTest(testType) {
+            currentTestType = testType;
+            
+            if (testType === 'full') {
+                currentQuestions = [...allQuestions];
+            } else {
+                currentQuestions = allQuestions.filter(q => q.domain === testType);
+            }
+            
+            currentQuestions = shuffleArray(currentQuestions).map(q => shuffleQuestionOptions(q));
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            attempted = 0;
+            selectedAnswer = null;
+            answered = false;
+            
+            document.getElementById('testSelector').style.display = 'none';
+            document.getElementById('testInterface').classList.add('active');
+            document.getElementById('totalQuestions').textContent = currentQuestions.length;
+            document.getElementById('timerContainer').classList.remove('warning');
+            
+            // Start the timer
+            startTimer();
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showFinalScore();
+                return;
+            }
+
+            const question = currentQuestions[currentQuestionIndex];
+            
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('domainTag').textContent = question.domain;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = String.fromCharCode(65 + index) + '. ' + option;
+                optionDiv.onclick = function() { selectOption(index); };
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('explanation').classList.remove('show');
+            selectedAnswer = null;
+            answered = false;
+            
+            updateProgress();
+            updateButtons();
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+                if (i === index) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            checkAnswer();
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null || answered) return;
+            
+            answered = true;
+            attempted++;
+            
+            const question = currentQuestions[currentQuestionIndex];
+            const answerData = getAnswerData(question.id);
+            const correctIndex = question.correctIndex;
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, index) => {
+                if (index === correctIndex) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer) {
+                    option.classList.add('incorrect');
+                }
+                option.style.cursor = 'default';
+            });
+            
+            if (selectedAnswer === correctIndex) {
+                score++;
+            } else {
+                // Only show explanation when answer is wrong
+                showExplanation(answerData.explanation);
+            }
+            
+            updateStats();
+        }
+
+        function showExplanation(explanationText) {
+            document.getElementById('explanationText').textContent = explanationText;
+            document.getElementById('explanation').classList.add('show');
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateStats() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('attempted').textContent = attempted;
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === currentQuestions.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Finish Test';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next Question';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function showFinalScore() {
+            stopTimer();
+            
+            document.getElementById('questionContainer').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+            
+            const scorePercentage = Math.round((score / currentQuestions.length) * 100);
+            document.getElementById('scoreCircle').textContent = scorePercentage + '%';
+            document.getElementById('scoreMessage').textContent = 'You scored ' + score + '/' + currentQuestions.length + ' (' + scorePercentage + '%)';
+            document.getElementById('timeUsed').textContent = 'Time Used: ' + getElapsedTime();
+            
+            const celebrationText = document.getElementById('celebrationText');
+            if (scorePercentage >= 85) {
+                celebrationText.textContent = "Security Master! You're ready to secure the world!";
+            } else if (scorePercentage >= 75) {
+                celebrationText.textContent = "Strong security knowledge! Keep it up!";
+            } else if (scorePercentage >= 65) {
+                celebrationText.textContent = "Good foundation! More practice needed!";
+            } else {
+                celebrationText.textContent = "Keep studying! Security mastery takes time!";
+            }
+            
+            document.getElementById('finalScore').classList.add('show');
+        }
+
+        function backToMenu() {
+            stopTimer();
+            
+            document.getElementById('testSelector').style.display = 'block';
+            document.getElementById('testInterface').classList.remove('active');
+            document.getElementById('finalScore').classList.remove('show');
+            document.getElementById('questionContainer').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'flex';
+            document.getElementById('timerContainer').classList.remove('warning');
+            
+            // Reset timer display
+            document.getElementById('timerDisplay').textContent = '90:00';
+        }
+    </script>
+</body>
+</html>
